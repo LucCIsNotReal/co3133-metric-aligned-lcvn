@@ -1,6 +1,7 @@
 \begin{figure}[htbp]
 \centering
 \setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{cc}
 \begin{tikzpicture}
 \begin{axis}[width=5.8cm, height=4.3cm, title={\scriptsize\textbf{(a) Success: \texttt{tartan\_drive} (unseen)}\\\tiny``Drive straight across the gravel lot, then turn rig...'' (err: 1.87\,m)}, title style={align=center, yshift=-2pt}, xlabel={\tiny Lateral $-y$ (m)}, ylabel={\tiny Forward $x$ (m)}, tick label style={font=\tiny}, grid=both, grid style={dotted, gray!50}, legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, draw=gray!50, fill=white, fill opacity=0.85, inner sep=1.5pt}]
@@ -41,7 +42,8 @@
 \addplot[only marks, mark=star, mark size=2.4pt, black] coordinates {(-1.21,1.48)};
 \end{axis}
 \end{tikzpicture}
-\end{tabular}
+\end{tabular}%
+}
 \caption{Qualitative bird's-eye trajectory comparison on real validation episodes (start at $(0,0)$, star marks GT goal). \textbf{(a)--(b)}~Representative outdoor successes where 7B FRF and Mirror TTA closely track ground truth and improve over 3B \texttt{merged24k}. \textbf{(c)--(d)}~Representative indoor failures illustrating an occluded blind turn (\texttt{sacson}) and dense-step lateral deviation despite reaching near the goal (\texttt{stanford}).}
 \label{fig:qualitative}
 \end{figure}
