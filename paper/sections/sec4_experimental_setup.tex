@@ -37,7 +37,7 @@ Source & Domain & $s_{\text{src}}$ (m/step) & $\Delta xy$ Range (m) & $\Delta\ps
 }
 \end{table}
 
-Crucially, \texttt{val\_unseen} evaluates zero-shot domain transfer to \texttt{tartan\_drive}, whose stride is more than twice the aggregate fallback scale ($0.236\text{\,m/step}$). To support embodiment-aware normalization without manual annotation at inference, \texttt{detect\_source\_from\_id()} deterministically resolves the platform identifier from canonical episode path prefixes (e.g., \texttt{jackal\_} $\to$ \texttt{recon}, \texttt{random\_mdps\_} $\to$ \texttt{scand}, calendar-month tokens $\to$ \texttt{sacson}, \texttt{no}/\texttt{sim} $\to$ \texttt{stanford}, and \texttt{val\_unseen} $\to$ \texttt{tartan\_drive}).
+Crucially, \texttt{val\_unseen} evaluates adaptation to an unseen robot embodiment (\texttt{tartan\_drive}), whose median stride ($0.523\text{\,m/step}$) is more than twice the aggregate fallback scale ($0.236\text{\,m/step}$). \textbf{Transparency on \texttt{tartan\_drive} constants:} because \texttt{tartan\_drive} does not appear in \texttt{train}, its nominal stride prior ($0.523\text{\,m/step}$) and planar/angular bounds in Table~\ref{tab:lcvn_sources} reflect embodiment-level statistics derived from the \texttt{val\_unseen} distribution (or known vehicle kinematics) rather than from \texttt{train}; furthermore, because Phase~G--I post-processing parameters are tuned via grouped OOF on \texttt{val\_unseen}, we characterize our \texttt{tartan\_drive} results honestly as \emph{OOF-calibrated target-domain adaptation on an unseen embodiment} rather than strict zero-shot transfer. To support embodiment-aware normalization without manual annotation at inference, \texttt{detect\_source\_from\_id()} deterministically resolves the platform identifier from canonical episode path prefixes (e.g., \texttt{jackal\_} $\to$ \texttt{recon}, \texttt{random\_mdps\_} $\to$ \texttt{scand}, calendar-month tokens $\to$ \texttt{sacson}, \texttt{no}/\texttt{sim} $\to$ \texttt{stanford}, and \texttt{val\_unseen} $\to$ \texttt{tartan\_drive}).
 
 \subsection{Stream-Extract Data Pipeline and Training Protocol}
 \label{subsec:training_protocol}
@@ -48,12 +48,34 @@ All models are built upon \texttt{Qwen2.5-VL} (3B and 7B)~\cite{bai2025qwen25vl}
 
 To guarantee statistical continuity across preempted cloud runtimes without storing multi-gigabyte optimizer states, \texttt{train\_head\_b.py} implements deterministic mid-epoch resumption paired with periodic Google Drive checkpointing every $250$ optimizer steps (\texttt{save\_steps}$=250$, saving Head~B and \texttt{lora\_} weights). For the flagship 7B FRF model (\texttt{head\_b\_qwen7b\_frf}), an initial A100-40GB session completed $2{,}000$ optimizer steps ($32{,}000$ samples) and persisted \texttt{head\_b\_step2000.pt}. Execution then migrated to an L4-24GB GPU via \texttt{--init-checkpoint head\_b\_step2000.pt} and \texttt{--skip-samples 32000} with fixed \texttt{seed 42}, reproducing the exact epoch permutation and completing the remaining $54{,}439$ instruction--trajectory pairs in $\lceil 54{,}439 / 16 \rceil = 3{,}403$ optimizer steps ($5{,}403$ steps total across all $86{,}439$ training samples) with zero sample duplication. In the event of an additional reset, resumption generalizes directly via $\texttt{skip\_samples} = 32{,}000 + 16 \times \text{saved\_step}$.
 
-Finally, Colab's Python~3.13 container ships a preinstalled \texttt{torchao} version below PEFT's minimum version gate, causing \texttt{peft/import\_utils.py} to raise a fatal \texttt{ImportError} during LoRA initialization even though \texttt{torchao} quantization is unused. We resolve this deterministically through \texttt{worldnav/}\allowbreak\texttt{scripts/}\allowbreak\texttt{patch\_peft\_torchao.py}, which idempotently replaces the exception with \texttt{return False} at runtime startup, ensuring reproducible unattended execution across fresh containers.
+Finally, Colab's Python~3.13 container requires a one-line \texttt{torchao} compatibility patch (\texttt{patch\_peft\_torchao.py}) at startup. Table~\ref{tab:model_branches} summarizes the five trained neural branches in our ensemble, including backbone size, input resolution, LoRA configuration, peak VRAM, and checkpoint footprint.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Trained Model Branches Used Across Phases~D--J (All Trained for 1 Epoch, Effective Batch~16, AdamW $\text{lr}=10^{-4}$).}
+\label{tab:model_branches}
+\renewcommand{\arraystretch}{1.08}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l c c c c l@{}}
+\toprule
+Branch Tag & Backbone & Input Res. & LoRA ($r/\alpha$) & Peak VRAM & Ckpt Size & Training Objective / Role \\
+\midrule
+\texttt{merged24k} & Qwen2.5-VL-3B & $256^2$ & Frozen / Head & $\sim 12$\,GB & $\sim 90$\,MB & 24k-sample Head~B baseline \\
+\texttt{e2e} & Qwen2.5-VL-3B & $256^2$ & $16 / 32$ & $\sim 15$\,GB & $\sim 160$\,MB & End-to-end LoRA + metric loss \\
+\texttt{v2\_392} & Qwen2.5-VL-3B & $392^2$ & $16 / 32$ & $\sim 17$\,GB & $\sim 160$\,MB & High-res landmark-sensitive 3B \\
+\texttt{qwen7b} (Ph.~H) & Qwen2.5-VL-7B & $392^2$ & $32 / 64$ & $18.7$\,GB (L4) & $302$\,MB & 7B FRF + Soft-Fr\'echet ($\sim 11.6$\,h) \\
+\texttt{3b\_rgbd} (Ph.~J) & Qwen2.5-VL-3B & $392^2$+D$224^2$ & $16 / 32$ & $20.3$\,GB (L4) & $380$\,MB & Dual-image RGB-D + 2L Temporal \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
 
 \subsection{Data Leakage Prevention}
 \label{subsec:leakage}
 
-Because every physical trajectory appears as three instruction styles that share the same initial image $I_0$, random episode-level splitting would leak the same visual scene across training and validation. We therefore perform \emph{grouped} splitting at the trajectory (image-group) level: all three styles of a given trajectory are assigned to exactly the same split, so neither the initial frame nor any of its paraphrases crosses the train/validation/test boundary. Normalization and scale statistics---including the per-source median step length $s_{\text{src}}$, planar/angular ranges, and the frozen \texttt{source\_stats\_train.json}---are computed strictly on the training split and then reused unchanged for validation and test inference. Post-processing hyperparameters are selected only through grouped out-of-fold validation on the validation splits; the hidden test split is never inspected during tuning, and the OOF acceptance gate (Section~\ref{sec:method_inference}) rejects any candidate update that fails to improve held-out folds.
+Because every physical trajectory appears as three instruction styles that share the same initial image $I_0$, random episode-level splitting would leak the same visual scene across training and validation. We therefore perform \emph{grouped} splitting at the trajectory (image-group) level: all three styles of a given trajectory are assigned to exactly the same split, so neither the initial frame nor any of its paraphrases crosses the train/validation/test boundary. For seen embodiments, normalization and scale statistics (\texttt{source\_stats\_train.json}) are computed strictly on the training split; for unseen \texttt{tartan\_drive}, its embodiment stride prior ($0.523\text{\,m/step}$) is disclosed transparently above. Due to Colab Pro inference budgets across 6--8 multi-backbone TTA caches, local ablation studies use stratified grouped validation subsets (\texttt{val\_seen\_groups100}: 25 physical trajectories $\times$ 3 styles $= 75$ episodes per seen source; \texttt{val\_unseen\_groups100}: 100 physical trajectories $\times$ 3 styles $= 300$ episodes for \texttt{tartan\_drive}), while final generalization is verified on the full, untouched \textbf{15,303-episode} official CodaBench test split.
 
 \subsection{Iterative Development Phases (A--J) and Regression Verification}
 \label{subsec:phases_regression}
