@@ -6,7 +6,7 @@
 
 To overcome the step-index drift, heading discontinuities, asymmetric length penalties, and cross-embodiment stride disparities of open-loop language-conditioned visual navigation (LCVN), we design a unified metric-aligned training and inference framework built upon \texttt{Qwen2.5-VL}~\cite{bai2025qwen25vl}. Figure~\ref{fig:architecture} illustrates the complete two-stage pipeline, separating end-to-end differentiable training of our parallel trajectory regression head (\texttt{Head B}) from multi-model, source-calibrated inference and out-of-fold (OOF) gated ensembling.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -214,7 +214,7 @@ k, & 0 \le k \le 1, \\
 \end{equation}
 At the optimum $k = 1$, the left derivative is $\partial_- \text{FRF}(1) = +1$, whereas the right derivative is $\partial_+ \text{FRF}(1) = -2$: locally, \emph{overshooting the route incurs twice the FRF penalty of an identical undershoot}. Table~\ref{tab:frf_asymmetry} quantifies this cliff across $k \in \{0.8, 0.9, 1.0, 1.1, 1.2\}$: a $+20\%$ overshoot drops FRF to $0.67$ ($-0.33$), whereas a $-20\%$ undershoot retains $0.80$ ($-0.20$). Standard symmetric $L_1$/$L_2$ regression losses are blind to this asymmetry, motivating both our asymmetric length loss ($\beta_{\text{over}} = 2.5$) in Section~\ref{sec:method_losses} and conservative length shrinking ($\alpha_{\text{shrink}} \le 0.98$) in Section~\ref{sec:method_inference}.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Analytical FRF Length Asymmetry for a Collinear Trajectory Scaled by $k = L_{\text{pred}} / L_{\text{ref}}$ Under~\eqref{eq:frf_asym}.}
 \label{tab:frf_asymmetry}

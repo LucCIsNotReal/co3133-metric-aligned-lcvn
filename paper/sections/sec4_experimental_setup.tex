@@ -13,7 +13,7 @@ All experiments are conducted on the \texttt{fly1113/LCVN} benchmark~\cite{lcvn2
 
 A defining challenge of \texttt{fly1113/LCVN} is its strong kinematic heterogeneity across five physical and simulated robot platforms, echoing the embodiment-gap problem studied in cross-robot navigation~\cite{shah2023gnm}. Table~\ref{tab:lcvn_sources} summarizes the empirical per-source median step length $s_{\text{src}}$ (\texttt{DEFAULT\_SOURCE\_STEP\_SCALE}) together with the planar displacement ($\Delta xy$) and per-step heading ($\Delta\psi$) bounds (\texttt{DATASET\_RANGES}) defined in \texttt{worldnav/data/geometry.py}. Across the five sources, the median step length spans a $3.6\times$ dynamic range, from $0.147\text{\,m/step}$ on slow indoor trajectories (\texttt{stanford}) to $0.523\text{\,m/step}$ on high-speed off-road driving (\texttt{tartan\_drive}). Angular dynamics exhibit an inverse pattern: \texttt{tartan\_drive} operates within narrow steering increments ($\Delta\psi \in [-0.17, 0.17]\text{\,rad}$), whereas cluttered indoor platforms such as \texttt{sacson} execute sharp in-place reorientations up to $\pm 2.82\text{\,rad}$ per step.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Cross-Embodiment Kinematic Statistics of the Five \texttt{fly1113/LCVN} Robot Sources and Aggregate Fallback (\texttt{geometry.py}).}
 \label{tab:lcvn_sources}
@@ -60,14 +60,14 @@ Because every physical trajectory appears as three instruction styles that share
 
 The codebase is organized as a modular eight-subpackage Python library (\texttt{worldnav/}: \texttt{data}, \texttt{baselines}, \texttt{models}, \texttt{train}, \texttt{infer}, \texttt{eval}, \texttt{scripts}, and \texttt{tests}) separating CPU-only local verification from GPU cloud training and inference. Rather than modifying architecture, loss, and post-processing simultaneously, development proceeded sequentially through ten milestone-gated phases (Phases~A--J), summarized in Table~\ref{tab:phases_aj}.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Summary of Iterative Development Phases (A--J) in \texttt{worldnav/}, Core Artifacts, and Engineering Outcomes.}
 \label{tab:phases_aj}
-\renewcommand{\arraystretch}{1.05}
-\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\scriptsize
 \setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{@{} >{\bfseries}l p{3.0cm} X @{}}
+\begin{tabularx}{\textwidth}{@{} >{\bfseries}l >{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}X @{}}
 \toprule
 Phase & Technical Focus & Core Implementation Artifacts and Milestone Outcome \\
 \midrule

@@ -12,7 +12,7 @@ We evaluate our open-loop navigation framework across all five robot embodiments
 
 Table~\ref{tab:main_results} details the full four-stage progression from Phase~G Baseline (default post-processing on the 3B ensemble), to Phase~G Tuned (per-source calibration of \texttt{stop\_threshold}, \texttt{step\_mult}, and \texttt{shrink\_factor}), to Phase~H \texttt{cross\_scale} (integrating the \texttt{Qwen2.5-VL-7B} \texttt{head\_b\_qwen7b\_frf} branch into a six-model scale-calibrated ensemble), and finally to Phase~I Eval (final pooled MBR/\texttt{pool} configuration accepted by out-of-fold gating).
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Quantitative Benchmark Progression Across Five Robot Sources on \texttt{fly1113/LCVN} (Phases~G--I). Best Composite \texttt{Score} Per Source is Highlighted in \textbf{Bold}.}
 \label{tab:main_results}
@@ -76,7 +76,7 @@ An honest inspection of Table~\ref{tab:main_results} reveals that Phase~G Tuned 
 
 Because robot embodiments in \texttt{fly1113/LCVN} span a $3.6\times$ range in median step length---from $0.147\text{\,m/step}$ ($6.80\text{\,steps/m}$) on \texttt{stanford} to $0.523\text{\,m/step}$ ($1.91\text{\,steps/m}$) on \texttt{tartan\_drive}---applying a mismatched stride scale directly distorts predicted route length (e.g., applying \texttt{stanford}'s scale to \texttt{tartan\_drive} truncates trajectories by $0.147/0.523 \approx 0.28$). To isolate the benefit of our full six-model \texttt{cross\_scale} ensemble with pooled MBR decoding against a 7B-dominated Mirror TTA baseline, Table~\ref{tab:cross_vs_tta} compares Phase~H \texttt{cross\_scale} ($65\%$ 7B preset weight plus $35\%$ 3B diversity) directly against \texttt{7b\_tta\_support} ($90\%$ 7B weight with forced \texttt{pool} aggregation under identical per-source scale calibration).
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Phase~H Comparison: \texttt{cross\_scale} vs.\ \texttt{7b\_tta\_support} (\texttt{Score}).}
 \label{tab:cross_vs_tta}
@@ -101,7 +101,7 @@ Source & \texttt{cross\_scale} $\uparrow$ & \texttt{7b\_tta\_support} $\uparrow$
 
 \texttt{cross\_scale} wins on all $5/5$ robot sources, with absolute gains from $+0.0816$ (\texttt{recon}) to $+1.3268$ (\texttt{sacson}, $+3.56\%$ relative) and a five-source mean gain of $+0.5280$ points. The ranking of gains is physically informative: \texttt{sacson}, which exhibits the sharpest per-step turning range ($\pm 2.82\text{\,rad}$), benefits most from retaining $35\%$ 3B ensemble diversity and pooled MBR consensus to filter single-model heading outliers, whereas on \texttt{recon} ($+0.0816$, $+0.18\%$) the 7B branch is already close to the ensemble ceiling.
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Final Phase~I Accepted Per-Source Hyperparameters (\texttt{phase\_i\_metrics\_eval.json}) and Coordinate Search Ranges.}
 \label{tab:phase_i_hyperparams}
@@ -144,7 +144,7 @@ Table~\ref{tab:phase_i_hyperparams} reports the exact OOF-accepted Phase~I hyper
 
 While composite \texttt{Score} ranks configurations, decomposing \texttt{FRF} and \texttt{HTF} exposes the intrinsic geometric difficulty of each environment. Fig.~\ref{fig:frf_htf_gap} plots Phase~I \texttt{FRF} and \texttt{HTF} across all five sources ordered by decreasing \texttt{HTF}.
 
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
@@ -194,7 +194,7 @@ Two distinct physical mechanisms explain this indoor fidelity ceiling:
 
 Iterative per-source tuning on finite validation splits risks overfitting post-processing hyperparameters to split-specific noise. To enforce generalization discipline, our Phase~I/I2 protocol partitions validation data into out-of-fold (OOF) splits, tunes parameters on training folds, evaluates on held-out folds, and accepts a candidate configuration only if $\texttt{oof\_delta} > 0$ over the incumbent. Table~\ref{tab:oof_gate} compares the Phase~H \texttt{7b\_tta\_support} reference, accepted Phase~I OOF scores, and a subsequent refinement round (Phase~I2 OOF).
 
-\begin{table}[t]
+\begin{table}[htbp]
 \centering
 \caption{Out-of-Fold (OOF) Validation and Acceptance Gate Results Across Phases~H, I, and I2.}
 \label{tab:oof_gate}
