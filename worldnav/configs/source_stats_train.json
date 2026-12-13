@@ -1,0 +1,49 @@
+{
+  "split": "train",
+  "tar": "worldnav/data/raw/train.tar",
+  "record_count": 86439,
+  "sources": {
+    "tartan_drive": {
+      "count": 4500,
+      "median_step_length": 0.5226502177188944,
+      "median_route_length": 9.326018915762331,
+      "median_T": 20.0,
+      "p95_T": 23.0
+    },
+    "recon": {
+      "count": 25368,
+      "median_step_length": 0.26011113562456206,
+      "median_route_length": 3.9690073141085245,
+      "median_T": 17.0,
+      "p95_T": 29.0
+    },
+    "sacson": {
+      "count": 23040,
+      "median_step_length": 0.23972260498561737,
+      "median_route_length": 3.663629449398114,
+      "median_T": 16.0,
+      "p95_T": 29.0
+    },
+    "scand": {
+      "count": 13197,
+      "median_step_length": 0.3545851546575718,
+      "median_route_length": 6.10201108581516,
+      "median_T": 18.0,
+      "p95_T": 30.0
+    },
+    "stanford": {
+      "count": 24834,
+      "median_step_length": 0.14757245022634857,
+      "median_route_length": 2.107101442339645,
+      "median_T": 17.0,
+      "p95_T": 30.0
+    }
+  },
+  "overall": {
+    "count": 86439,
+    "median_step_length": 0.23288298839016558,
+    "median_route_length": 3.4008987326529914,
+    "median_T": 17.0,
+    "p95_T": 30.0
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "tartan_drive": {
+    "split": "val_unseen",
+    "episodes": 300,
+    "baseline": 56.2285,
+    "after_weights": 56.2707,
+    "after_params": 60.1978,
+    "best": 60.1978,
+    "mode": "pool",
+    "config": {
+      "weights": [
+        0.4,
+        0.0,
+        0.4,
+        0.2
+      ],
+      "stop_threshold": 0.65,
+      "step_mult": 1.05,
+      "shrink_factor": 0.93,
+      "deadband_deg": 1.5,
+      "pool_alpha": 0.5,
+      "stop_alpha": 1.0,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror"
+      ]
+    }
+  },
+  "recon": {
+    "split": "val_seen",
+    "episodes": 75,
+    "baseline": 42.2481,
+    "after_weights": 43.3948,
+    "after_params": 46.5234,
+    "best": 46.7063,
+    "mode": "pooled_mbr",
+    "config": {
+      "weights": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "stop_threshold": 0.35,
+      "step_mult": 0.95,
+      "shrink_factor": 0.97,
+      "deadband_deg": 0.0,
+      "pool_alpha": 0.5,
+      "stop_alpha": 0.5,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pooled_mbr",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror"
+      ]
+    }
+  },
+  "sacson": {
+    "split": "val_seen",
+    "episodes": 75,
+    "baseline": 38.6483,
+    "after_weights": 39.0015,
+    "after_params": 40.069,
+    "best": 40.069,
+    "mode": "pool",
+    "config": {
+      "weights": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "stop_threshold": 0.65,
+      "step_mult": 1.0,
+      "shrink_factor": 0.95,
+      "deadband_deg": 0.0,
+      "pool_alpha": 0.75,
+      "stop_alpha": 1.0,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror"
+      ]
+    }
+  },
+  "scand": {
+    "split": "val_seen",
+    "episodes": 75,
+    "baseline": 46.8093,
+    "after_weights": 48.07,
+    "after_params": 50.3645,
+    "best": 50.3645,
+    "mode": "pool",
+    "config": {
+      "weights": [
+        0.15,
+        0.25,
+        0.3,
+        0.3
+      ],
+      "stop_threshold": 0.35,
+      "step_mult": 1.0,
+      "shrink_factor": 0.95,
+      "deadband_deg": 0.0,
+      "pool_alpha": 0.5,
+      "stop_alpha": 0.5,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror"
+      ]
+    }
+  },
+  "stanford": {
+    "split": "val_seen",
+    "episodes": 75,
+    "baseline": 37.5602,
+    "after_weights": 37.5602,
+    "after_params": 39.7662,
+    "best": 39.7662,
+    "mode": "pool",
+    "config": {
+      "weights": [
+        0.0,
+        0.4,
+        0.6,
+        0.0
+      ],
+      "stop_threshold": 0.45,
+      "step_mult": 0.9,
+      "shrink_factor": 0.93,
+      "deadband_deg": 0.0,
+      "pool_alpha": 0.75,
+      "stop_alpha": 1.0,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror"
+      ]
+    }
+  }
+}

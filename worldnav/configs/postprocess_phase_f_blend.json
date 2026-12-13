@@ -1,0 +1,40 @@
+{
+  "sources": {
+    "overall": {
+      "stop_threshold": 0.5,
+      "step_mult": 1.0,
+      "shrink_factor": 1.0,
+      "deadband_deg": 0.0
+    },
+    "recon": {
+      "stop_threshold": 0.5,
+      "step_mult": 0.9,
+      "shrink_factor": 1.0,
+      "deadband_deg": 0.0
+    },
+    "sacson": {
+      "stop_threshold": 0.5,
+      "step_mult": 1.0,
+      "shrink_factor": 0.95,
+      "deadband_deg": 0.0
+    },
+    "scand": {
+      "stop_threshold": 0.2,
+      "step_mult": 1.1,
+      "shrink_factor": 0.95,
+      "deadband_deg": 2.0
+    },
+    "stanford": {
+      "stop_threshold": 0.2,
+      "step_mult": 1.1,
+      "shrink_factor": 1.0,
+      "deadband_deg": 0.0
+    },
+    "tartan_drive": {
+      "stop_threshold": 0.5,
+      "step_mult": 1.2,
+      "shrink_factor": 1.0,
+      "deadband_deg": 2.0
+    }
+  }
+}

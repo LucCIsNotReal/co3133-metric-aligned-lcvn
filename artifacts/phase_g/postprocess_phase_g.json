@@ -1,0 +1,130 @@
+{
+  "model_names": [
+    "merged24k",
+    "e2e",
+    "v2_392",
+    "v2_392_mirror"
+  ],
+  "sources": {
+    "tartan_drive": {
+      "weights": [
+        0.4,
+        0.0,
+        0.4,
+        0.2
+      ],
+      "stop_threshold": 0.65,
+      "step_mult": 1.05,
+      "shrink_factor": 0.93,
+      "deadband_deg": 1.5,
+      "pool_alpha": 0.5,
+      "stop_alpha": 1.0,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror"
+      ]
+    },
+    "recon": {
+      "weights": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "stop_threshold": 0.35,
+      "step_mult": 0.95,
+      "shrink_factor": 0.97,
+      "deadband_deg": 0.0,
+      "pool_alpha": 0.5,
+      "stop_alpha": 0.5,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pooled_mbr",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror"
+      ]
+    },
+    "sacson": {
+      "weights": [
+        0.0,
+        0.0,
+        0.5,
+        0.5
+      ],
+      "stop_threshold": 0.65,
+      "step_mult": 1.0,
+      "shrink_factor": 0.95,
+      "deadband_deg": 0.0,
+      "pool_alpha": 0.75,
+      "stop_alpha": 1.0,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror"
+      ]
+    },
+    "scand": {
+      "weights": [
+        0.15,
+        0.25,
+        0.3,
+        0.3
+      ],
+      "stop_threshold": 0.35,
+      "step_mult": 1.0,
+      "shrink_factor": 0.95,
+      "deadband_deg": 0.0,
+      "pool_alpha": 0.5,
+      "stop_alpha": 0.5,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror"
+      ]
+    },
+    "stanford": {
+      "weights": [
+        0.0,
+        0.4,
+        0.6,
+        0.0
+      ],
+      "stop_threshold": 0.45,
+      "step_mult": 0.9,
+      "shrink_factor": 0.93,
+      "deadband_deg": 0.0,
+      "pool_alpha": 0.75,
+      "stop_alpha": 1.0,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror"
+      ]
+    }
+  }
+}

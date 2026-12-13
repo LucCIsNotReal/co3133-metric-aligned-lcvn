@@ -1,0 +1,83 @@
+% ==============================================================================
+% Springer LNCS Manuscript — Deep Learning Course Project (BTL DL / CO3133)
+% Style: llncs (runningheads), single column, official Springer LNCS template
+% ==============================================================================
+\documentclass[runningheads]{llncs}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{enumitem}
+\setlist[itemize]{nosep, leftmargin=*, topsep=2pt, partopsep=0pt}
+\setlist[enumerate]{nosep, leftmargin=*, topsep=2pt, partopsep=0pt}
+
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\definecolor{ieeeblue}{RGB}{0, 68, 136}
+\definecolor{ieeecyan}{RGB}{0, 128, 192}
+\definecolor{ieeeteal}{RGB}{0, 128, 128}
+\definecolor{ieeegray}{RGB}{244, 246, 249}
+
+% LNCS-safe hyperref: colour links, no layout changes.
+\usepackage[
+    colorlinks=true,
+    linkcolor=ieeeblue,
+    citecolor=ieeeblue,
+    urlcolor=ieeecyan,
+    bookmarksnumbered=true,
+    bookmarksopen=true
+]{hyperref}
+
+\emergencystretch=2.5em
+\tolerance=2000
+\hbadness=2000
+
+\begin{document}
+
+\title{Metric-Aligned Open-Loop Visual Navigation: Parallel Trajectory Regression, Cross-Scale Adaptation, and Out-of-Fold Gated Ensembling for Multi-Embodiment Robots}
+
+\titlerunning{Metric-Aligned Open-Loop Visual Navigation}
+
+\author{Nguyen Tran Trung Kien\inst{1}\thanks{Primary author (methodology, implementation, experiments, and manuscript writing); T.~L.~G.~Bao contributed to manuscript review and feedback.} \and Truong Luc Gia Bao\inst{1}}
+
+\authorrunning{N. T. T. Kien and T. L. G. Bao}
+
+\institute{Faculty of Computer Science and Engineering, Ho Chi Minh City University of Technology (HCMUT), VNU-HCM, Ho Chi Minh City, Vietnam \\ Student IDs: 2411759, 2310270}
+
+\maketitle
+
+\begin{abstract}
+Open-loop language-conditioned visual navigation (LCVN) requires an embodied agent to predict an entire future trajectory and stopping point from a single initial RGB observation and one natural-language instruction, without intermediate visual feedback. Standard autoregressive Vision--Language Models (VLMs) struggle on this task due to step-index drift under sparse waypoint decoding, heading discontinuities from premature angle wrapping, insensitivity to asymmetric route-length penalties, and wide stride disparities across heterogeneous robot embodiments. In this work, we present a metric-aligned open-loop navigation framework built upon \texttt{Qwen2.5-VL} (3B/7B) with in-place LLM LoRA adaptation and an OpenVLA-OFT-inspired parallel trajectory regression head (\texttt{Head B}, $Q=32$ learnable action query tokens). We train the model with differentiable, metric-aware losses---combining SmoothL1 step deltas, an asymmetric length penalty ($\beta_{\text{over}}=2.5$) mirroring Full Route Fidelity (FRF), cosine heading alignment mirroring Heading Turn Fidelity (HTF), and local action-frame supervision. At inference time, we integrate continuous unwrapped yaw representation, mirror test-time augmentation (Mirror TTA), six-model pooled Minimum Bayes Risk (MBR) decoding, per-source \texttt{cross\_scale} adaptation across five robot datasets, and a strict out-of-fold (OOF) acceptance gate to prevent post-processing overfitting. Evaluated on the 85.3\,GB \texttt{fly1113/LCVN} benchmark, our framework improves unseen \texttt{tartan\_drive} performance from 56.23 to \textbf{60.32} composite score (nearly doubling Success Rate from 24.0\% to \textbf{43.0\%} with $\text{HTF}=0.9733$), outperforms non-scaled 7B TTA across all 5/5 robot sources, and demonstrates disciplined generalization via automated OOF rejection of overfit tuning iterations.
+\keywords{Vision--Language Navigation \and Open-Loop Trajectory Prediction \and Vision--Language--Action Models \and Cross-Embodiment Scaling \and Minimum Bayes Risk Decoding \and Out-of-Fold Validation.}
+\end{abstract}
+
+% ==============================================================================
+% MODULAR SECTIONS
+% ==============================================================================
+\input{sections/sec1_introduction}
+\input{sections/sec2_related_work}
+\input{sections/sec3_methodology}
+\input{sections/sec4_experimental_setup}
+\input{sections/sec5_results}
+\input{sections/sec6_limitations_future}
+\input{sections/sec7_conclusion}
+
+\subsubsection*{Acknowledgments and AI Assistance Disclosure}
+The authors used AI-assisted tools solely for English language polishing and \LaTeX{} formatting. All technical content---including the methodology, the implementation in \texttt{worldnav/}, the experimental design, the numerical results, the citations, and the claims---was conceived, executed, and verified by the authors, who take full responsibility for the accuracy and integrity of this manuscript. This work was completed as part of the CO3133 Deep Learning course project at HCMUT.
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\end{document}

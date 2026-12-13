@@ -1,0 +1,232 @@
+% ==============================================================================
+% SECTION V: RESULTS AND ANALYSIS
+% ==============================================================================
+\section{Results and Analysis}
+\label{sec:results}
+
+We evaluate our open-loop navigation framework across all five robot embodiments of the \texttt{fly1113/LCVN} benchmark: the unseen outdoor domain \texttt{tartan\_drive} (\texttt{val\_unseen}, $N=300$) and four seen domains---\texttt{scand}, \texttt{recon}, \texttt{sacson}, and \texttt{stanford} (\texttt{val\_seen}, $N=75$ each). Separating \texttt{val\_unseen} from \texttt{val\_seen} isolates cross-domain generalization from in-domain adaptation. Throughout this section, we report all six official metrics---Success Rate (SR), step-indexed Absolute Trajectory Error (ATE), Relative Pose Error (RPE), Full Route Fidelity (FRF), Heading Turn Fidelity (HTF), and the composite WorldNav \texttt{Score}---computed per episode and averaged per source. Because \texttt{Score} is multiplicative in \texttt{FRF} and $(1+\text{HTF})/2$ while \texttt{SR}, \texttt{ATE}, and \texttt{RPE} enter through a bounded additive bracket, improvements in \texttt{FRF} amplify the overall score whereas moderate \texttt{ATE} increases incur a bounded secondary penalty.
+
+% ------------------------------------------------------------------------------
+\subsection{Overall Benchmark Progression Across Five Robot Sources}
+\label{subsec:overall_progression}
+
+Table~\ref{tab:main_results} details the full four-stage progression from Phase~G Baseline (default post-processing on the 3B ensemble), to Phase~G Tuned (per-source calibration of \texttt{stop\_threshold}, \texttt{step\_mult}, and \texttt{shrink\_factor}), to Phase~H \texttt{cross\_scale} (integrating the \texttt{Qwen2.5-VL-7B} \texttt{head\_b\_qwen7b\_frf} branch into a six-model scale-calibrated ensemble), and finally to Phase~I Eval (final pooled MBR/\texttt{pool} configuration accepted by out-of-fold gating).
+
+\begin{table}[t]
+\centering
+\caption{Quantitative Benchmark Progression Across Five Robot Sources on \texttt{fly1113/LCVN} (Phases~G--I). Best Composite \texttt{Score} Per Source is Highlighted in \textbf{Bold}.}
+\label{tab:main_results}
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l l c c c c c c@{}}
+\toprule
+Source (Split, $N$) & Configuration / Phase & SR $\uparrow$ & ATE $\downarrow$ & RPE $\downarrow$ & FRF $\uparrow$ & HTF $\uparrow$ & Score $\uparrow$ \\
+\midrule
+\multirow{4}{*}{\makecell[l]{\texttt{tartan\_drive}\\(\texttt{val\_unseen}, $N=300$)}}
+ & Phase G Baseline & 0.2400 & 1.8759 & 0.3059 & 0.6719 & 0.9726 & 56.2285 \\
+ & Phase G Tuned & 0.3733 & 1.8260 & 0.2664 & 0.7047 & 0.9716 & 60.1978 \\
+ & Phase H \texttt{cross\_scale} & 0.4000 & 1.8377 & 0.2551 & 0.7038 & 0.9694 & 60.3131 \\
+ & Phase I Eval (\texttt{pooled\_mbr}) & 0.4300 & 1.8356 & 0.2531 & 0.6997 & 0.9733 & \textbf{60.3181} \\
+\midrule
+\multirow{4}{*}{\makecell[l]{\texttt{scand}\\(\texttt{val\_seen}, $N=75$)}}
+ & Phase G Baseline & 0.2933 & 0.8477 & 0.1398 & 0.5327 & 0.9651 & 46.8093 \\
+ & Phase G Tuned & 0.4800 & 1.0912 & 0.1681 & 0.5641 & 0.9670 & 50.3645 \\
+ & Phase H \texttt{cross\_scale} & 0.4800 & 1.1064 & 0.1599 & 0.5914 & 0.9652 & 52.4841 \\
+ & Phase I Eval (\texttt{pooled\_mbr}) & 0.4800 & 1.0842 & 0.1586 & 0.5920 & 0.9647 & \textbf{52.5844} \\
+\midrule
+\multirow{4}{*}{\makecell[l]{\texttt{recon}\\(\texttt{val\_seen}, $N=75$)}}
+ & Phase G Baseline & 0.5067 & 0.8180 & 0.1326 & 0.5081 & 0.7885 & 42.2481 \\
+ & Phase G Tuned & 0.5600 & 0.9239 & 0.1447 & 0.5550 & 0.7884 & \textbf{46.7063} \\
+ & Phase H \texttt{cross\_scale} & 0.5200 & 0.8554 & 0.1326 & 0.5507 & 0.7859 & 46.0130 \\
+ & Phase I Eval (\texttt{pooled\_mbr}) & 0.5200 & 0.8662 & 0.1330 & 0.5509 & 0.7863 & 46.0300 \\
+\midrule
+\multirow{4}{*}{\makecell[l]{\texttt{sacson}\\(\texttt{val\_seen}, $N=75$)}}
+ & Phase G Baseline & 0.4400 & 1.1491 & 0.1687 & 0.4926 & 0.7056 & 38.6483 \\
+ & Phase G Tuned & 0.4800 & 1.0811 & 0.1541 & 0.5048 & 0.7012 & \textbf{40.0690} \\
+ & Phase H \texttt{cross\_scale} & 0.4400 & 1.1339 & 0.1658 & 0.4902 & 0.7013 & 38.6484 \\
+ & Phase I Eval (\texttt{pool}) & 0.4267 & 1.1533 & 0.1622 & 0.4921 & 0.7023 & 38.7296 \\
+\midrule
+\multirow{4}{*}{\makecell[l]{\texttt{stanford}\\(\texttt{val\_seen}, $N=75$)}}
+ & Phase G Baseline & 0.8133 & 0.5747 & 0.0854 & 0.4459 & 0.7190 & 37.5602 \\
+ & Phase G Tuned & 0.8000 & 0.6014 & 0.0866 & 0.4705 & 0.7217 & \textbf{39.7662} \\
+ & Phase H \texttt{cross\_scale} & 0.8000 & 0.5975 & 0.0926 & 0.4653 & 0.7214 & 39.1767 \\
+ & Phase I Eval (\texttt{pool}) & 0.8000 & 0.6037 & 0.0879 & 0.4678 & 0.7221 & 39.5320 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsubsection{Dominant Contribution of Per-Source Length and Stop Calibration}
+Across every embodiment, the largest single jump occurs between Phase~G Baseline and Phase~G Tuned---before introducing the 7B backbone---yielding $+3.97$ points on \texttt{tartan\_drive}, $+3.56$ on \texttt{scand}, $+4.46$ on \texttt{recon}, $+1.42$ on \texttt{sacson}, and $+2.21$ on \texttt{stanford}. This confirms that the primary bottleneck in open-loop trajectory regression is domain-specific calibration of route length (\texttt{shrink\_factor}, \texttt{step\_mult}) and stopping decisions (\texttt{stop\_threshold}), rather than backbone parameter count alone.
+
+\subsubsection{Unseen Outdoor Generalization (\texttt{tartan\_drive})}
+On \texttt{tartan\_drive} (\texttt{val\_unseen}), our pipeline delivers its strongest evidence of zero-shot cross-embodiment generalization. Composite \texttt{Score} rises monotonically from $56.2285$ to $\mathbf{60.3181}$ ($+4.09$ points, $+7.3\%$ relative), with Phase~G Tuned accounting for roughly $97\%$ of the net gain. Most strikingly, Success Rate nearly doubles from $24.00\%$ to $43.00\%$ ($1.79\times$) while \texttt{RPE} decreases monotonically across all four stages from $0.3059$ to $0.2531$ ($-17.3\%$). In stark contrast, \texttt{ATE} remains nearly stationary between $1.8260$ and $1.8759$ ($1.8356$ at Phase~I). This divergence cleanly separates what static inference calibration can and cannot solve: \texttt{RPE} measures local step-to-step displacement accuracy and responds directly to stride calibration, whereas \texttt{ATE} integrates absolute spatial error over long trajectories and is governed by cumulative open-loop drift from a single initial RGB frame.
+
+\subsubsection{Metric-Aligned Trade-Off on Seen Outdoor Navigation (\texttt{scand})}
+On \texttt{scand}, total improvement reaches $+5.78$ points ($46.8093 \to \mathbf{52.5844}$, $+12.3\%$ relative), making it the second source to surpass a $50$-point composite score. Yet this gain exposes a deliberate metric trade-off: while \texttt{SR} increases from $29.33\%$ to $48.00\%$ ($+18.67$\,pp) and \texttt{FRF} improves from $0.5327$ to $0.5920$ ($+11.1\%$ relative), \texttt{ATE} worsens by $+27.9\%$ ($0.8477 \to 1.0842$) and \texttt{RPE} rises from $0.1398$ to $0.1586$. Inspecting the scoring equation resolves this apparent contradiction: the \texttt{ATE} term enters only through $0.10/(1+\text{ATE})$, which shifts from approximately $0.0541$ to $0.0480$ ($\approx -0.006$ inside the additive bracket), whereas the multiplicative \texttt{FRF} factor grows by $11.1\%$ and \texttt{SR} adds substantial credit. Physically, because \texttt{FRF} penalizes route overshoot far more heavily than undershoot, calibrated length shrinking sacrifices mid-trajectory absolute alignment to achieve accurate terminal stopping.
+
+\subsubsection{Non-Monotonic 7B Scaling on Indoor/Mixed Domains and HTF Invariance}
+An honest inspection of Table~\ref{tab:main_results} reveals that Phase~G Tuned remains the peak configuration on three \texttt{val\_seen} sources: \texttt{recon} ($46.7063$), \texttt{sacson} ($40.0690$), and \texttt{stanford} ($39.7662$). Transitioning to Phase~H \texttt{cross\_scale} causes slight dips ($-0.69$, $-1.42$, and $-0.59$ points, respectively) before Phase~I partially recovers ($46.0300$, $38.7296$, and $39.5320$). Specifically, \texttt{recon} loses $4.0$\,pp in \texttt{SR} ($56.00\% \to 52.00\%$), \texttt{sacson} degrades across \texttt{FRF} ($0.5048 \to 0.4902$), \texttt{ATE}, and \texttt{RPE}, and \texttt{stanford} holds \texttt{SR} at $80.00\%$ while \texttt{RPE} edges up from $0.0866$ to $0.0926$. Thus, heavily weighting a 7B branch does not automatically outperform a tightly calibrated 3B ensemble on every domain. Additionally, \texttt{HTF} is nearly invariant across all four stages on every source---varying by at most $0.0023$ on \texttt{scand} and $0.0044$ on \texttt{sacson}, versus up to $0.0593$ for \texttt{FRF}---showing that translational post-processing does not alter heading fidelity, which is instead anchored by continuous unwrapped yaw and domain geometry. Finally, marginal gains from Phase~H to Phase~I shrink to $+0.005$ on \texttt{tartan\_drive}, $+0.017$ on \texttt{recon}, and $+0.100$ on \texttt{scand}, signaling near-saturation of post-processing capacity.
+
+% ------------------------------------------------------------------------------
+\subsection{Cross-Scale Adaptation vs.\ Unscaled 7B TTA}
+\label{subsec:cross_scale_vs_tta}
+
+Because robot embodiments in \texttt{fly1113/LCVN} span a $3.6\times$ range in median step length---from $0.147\text{\,m/step}$ ($6.80\text{\,steps/m}$) on \texttt{stanford} to $0.523\text{\,m/step}$ ($1.91\text{\,steps/m}$) on \texttt{tartan\_drive}---applying a mismatched stride scale directly distorts predicted route length (e.g., applying \texttt{stanford}'s scale to \texttt{tartan\_drive} truncates trajectories by $0.147/0.523 \approx 0.28$). To isolate the benefit of our full six-model \texttt{cross\_scale} ensemble with pooled MBR decoding against a 7B-dominated Mirror TTA baseline, Table~\ref{tab:cross_vs_tta} compares Phase~H \texttt{cross\_scale} ($65\%$ 7B preset weight plus $35\%$ 3B diversity) directly against \texttt{7b\_tta\_support} ($90\%$ 7B weight with forced \texttt{pool} aggregation under identical per-source scale calibration).
+
+\begin{table}[t]
+\centering
+\caption{Phase~H Comparison: \texttt{cross\_scale} vs.\ \texttt{7b\_tta\_support} (\texttt{Score}).}
+\label{tab:cross_vs_tta}
+\renewcommand{\arraystretch}{1.14}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+Source & \texttt{cross\_scale} $\uparrow$ & \texttt{7b\_tta\_support} $\uparrow$ & $\Delta$ Score & Rel.\ $\Delta$ \\
+\midrule
+\texttt{tartan\_drive}$^\dagger$ & \textbf{60.3131} & 59.7761 & $+0.5370$ & $+0.90\%$ \\
+\texttt{scand} & \textbf{52.4841} & 52.3330 & $+0.1511$ & $+0.29\%$ \\
+\texttt{recon} & \textbf{46.0130} & 45.9314 & $+0.0816$ & $+0.18\%$ \\
+\texttt{sacson} & \textbf{38.6484} & 37.3216 & $+1.3268$ & $+3.56\%$ \\
+\texttt{stanford} & \textbf{39.1767} & 38.6333 & $+0.5434$ & $+1.41\%$ \\
+\midrule
+\textbf{5-Source Mean} & --- & --- & $\mathbf{+0.5280}$ & --- \\
+\bottomrule
+\multicolumn{5}{@{}l}{\scriptsize $^\dagger$\,\texttt{val\_unseen} ($N=300$); all other sources are \texttt{val\_seen} ($N=75$).}
+\end{tabular}
+\end{table}
+
+\texttt{cross\_scale} wins on all $5/5$ robot sources, with absolute gains from $+0.0816$ (\texttt{recon}) to $+1.3268$ (\texttt{sacson}, $+3.56\%$ relative) and a five-source mean gain of $+0.5280$ points. The ranking of gains is physically informative: \texttt{sacson}, which exhibits the sharpest per-step turning range ($\pm 2.82\text{\,rad}$), benefits most from retaining $35\%$ 3B ensemble diversity and pooled MBR consensus to filter single-model heading outliers, whereas on \texttt{recon} ($+0.0816$, $+0.18\%$) the 7B branch is already close to the ensemble ceiling.
+
+\begin{table}[t]
+\centering
+\caption{Final Phase~I Accepted Per-Source Hyperparameters (\texttt{phase\_i\_metrics\_eval.json}) and Coordinate Search Ranges.}
+\label{tab:phase_i_hyperparams}
+\renewcommand{\arraystretch}{1.18}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} >{\bfseries}l *{5}{c} @{}}
+\toprule
+Parameter $\backslash$ Source & \texttt{tartan\_drive} & \texttt{scand} & \texttt{recon} & \texttt{sacson} & \texttt{stanford} \\
+\midrule
+Step Scale $s_{\text{src}}$ (m/step) & 0.523 & 0.355 & 0.257 & 0.248 & 0.147 \\
+\makecell[l]{\textbf{Phase I Weights}\\\textbf{(6 models)}$^\ast$} & \makecell{0.30 / 0 / 0.05\\0.05 / 0.30 / 0.30} & \makecell{0 / 0 / 0.05\\0.05 / 0.45 / 0.45} & \makecell{0.05 / 0.05 / 0.05\\0.05 / 0.40 / 0.40} & \makecell{0 / 0 / 0.20\\0.20 / 0.30 / 0.30} & \makecell{0 / 0 / 0.20\\0.20 / 0.30 / 0.30} \\
+\texttt{stop\_threshold} & \textbf{0.65}\;\;$[0.25,0.65]$ & \textbf{0.45}\;\;$[0.15,0.75]$ & \textbf{0.50}\;\;$[0.15,0.75]$ & \textbf{0.50}\;\;$[0.15,0.75]$ & \textbf{0.35}\;\;$[0.15,0.75]$ \\
+\texttt{step\_mult} & \textbf{1.00}\;\;$[0.95,1.20]$ & \textbf{0.95}\;\;$[0.85,1.20]$ & \textbf{0.95}\;\;$[0.85,1.20]$ & \textbf{0.95}\;\;$[0.85,1.20]$ & \textbf{0.95}\;\;$[0.85,1.20]$ \\
+\texttt{shrink\_factor} & \textbf{0.98}\;\;$[0.96,1.00]$ & \textbf{0.98}\;\;$[0.78,1.00]$ & \textbf{0.95}\;\;$[0.78,1.00]$ & \textbf{0.95}\;\;$[0.78,1.00]$ & \textbf{0.90}\;\;$[0.78,1.00]$ \\
+\texttt{yaw\_shrink} & \textbf{0.75}\;\;$[0.55,1.00]$ & \textbf{1.00}\;\;$[0.55,1.00]$ & \textbf{1.00}\;\;$[0.55,1.00]$ & \textbf{1.00}\;\;$[0.55,1.00]$ & \textbf{1.00}\;\;$[0.55,1.00]$ \\
+\texttt{pool\_$\alpha$ / stop\_$\alpha$} & 1.00 / 1.00 & 0.50 / 0.50 & 0.85 / 1.00 & 1.00 / 0.50 & 0.70 / 0.50 \\
+Mode \& Special Flags & \makecell{\texttt{pooled\_mbr},\\ \texttt{adaptive=true}} & \makecell{\texttt{pooled\_mbr}} & \makecell{\texttt{pooled\_mbr},\\ \texttt{retr\_w=0.15}} & \makecell{\texttt{pool}} & \makecell{\texttt{pool},\\ \texttt{closed=true}} \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\begin{minipage}{\textwidth}
+\scriptsize
+$^\ast$Model weight order: \texttt{merged24k} / \texttt{e2e} / \texttt{v2\_392} / \texttt{v2\_392\_mirror} / \texttt{qwen7b} / \texttt{qwen7b\_mirror} (all sources have \texttt{deadband\_deg} $=0.0$ in Phase~I). \textbf{Bold} entries denote final OOF-accepted Phase~I values; brackets $[a,b]$ indicate the coordinate search bounds.
+\end{minipage}
+\end{table}
+
+Table~\ref{tab:phase_i_hyperparams} reports the exact OOF-accepted Phase~I hyperparameters and search bounds. Three structural design choices stand out:
+\begin{enumerate}
+    \item \emph{Enforced Mirror Symmetry:} Every weight vector enforces equal weights on mirror pairs (\texttt{v2\_392}/\texttt{v2\_392\_mirror} and \texttt{qwen7b}/\texttt{qwen7b\_mirror}), guaranteeing left--right equivariance under horizontally flipped observations and instructions.
+    \item \emph{Conservative Unseen Bounds:} Because \texttt{tartan\_drive} has the largest stride ($0.523\text{\,m/step}$), aggressive shrinking amplifies absolute distance errors; accordingly, its search space is deliberately tightened (\texttt{shrink\_factor} $\in [0.96, 1.00]$, \texttt{step\_mult} $\in [0.95, 1.20]$, \texttt{stop\_threshold} $\in [0.25, 0.65]$) with hard lower floors $\texttt{shrink\_factor}\ge 0.96$ and $\texttt{pool\_}\alpha \ge 0.70$, explaining its stable $\text{FRF}\approx 0.70$.
+    \item \emph{Domain-Specific Aggregation:} Outdoor and semi-structured domains\allowbreak{} (\texttt{tartan\_drive}, \texttt{scand}, \texttt{recon}) select \texttt{pooled\_mbr} (with \texttt{adaptive=true} on \texttt{tartan\_drive} and retrieval weight \texttt{retr\_w=0.15} on \texttt{recon}), whereas high-density indoor domains (\texttt{sacson}, \texttt{stanford}) favor \texttt{pool} aggregation with higher 3B mirror weights ($0.20/0.20$) and \texttt{closed=true} on \texttt{stanford}.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+\subsection{Indoor vs.\ Outdoor Geometric Fidelity Gap}
+\label{subsec:indoor_outdoor_gap}
+
+While composite \texttt{Score} ranks configurations, decomposing \texttt{FRF} and \texttt{HTF} exposes the intrinsic geometric difficulty of each environment. Fig.~\ref{fig:frf_htf_gap} plots Phase~I \texttt{FRF} and \texttt{HTF} across all five sources ordered by decreasing \texttt{HTF}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+    ybar,
+    bar width=7.5pt,
+    width=0.92\textwidth,
+    height=5.2cm,
+    ymin=0, ymax=1.14,
+    enlarge x limits=0.16,
+    ylabel={Fidelity Metric ($[0,1]$)},
+    ylabel style={font=\scriptsize},
+    symbolic x coords={tartan\_drive, scand, recon, stanford, sacson},
+    xtick=data,
+    x tick label style={font=\scriptsize, rotate=18, anchor=east},
+    ytick={0, 0.2, 0.4, 0.6, 0.8, 1.0},
+    y tick label style={font=\scriptsize},
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\scriptsize, /tikz/every even column/.append style={column sep=6pt}},
+    ymajorgrids=true,
+    grid style={dashed, gray!40},
+    nodes near coords,
+    nodes near coords style={font=\tiny, /pgf/number format/fixed, /pgf/number format/precision=3},
+]
+\addplot[fill=ieeeblue!80, draw=ieeeblue] coordinates {
+    (tartan\_drive, 0.6997) (scand, 0.5920) (recon, 0.5509) (stanford, 0.4678) (sacson, 0.4921)
+};
+\addplot[fill=ieeeteal!75, draw=ieeeteal!90!black] coordinates {
+    (tartan\_drive, 0.9733) (scand, 0.9647) (recon, 0.7863) (stanford, 0.7221) (sacson, 0.7023)
+};
+\legend{\texttt{FRF}, \texttt{HTF}}
+\end{axis}
+\end{tikzpicture}
+\caption{Phase~I geometric fidelity (\texttt{FRF} vs.\ \texttt{HTF}) across five robot sources ordered by decreasing \texttt{HTF}, highlighting the $0.257$ outdoor--indoor heading gap.}
+\label{fig:frf_htf_gap}
+\end{figure}
+
+A sharp bimodal separation immediately emerges. The outdoor cluster (\texttt{tartan\_drive} $0.9733$, \texttt{scand} $0.9647$) averages $\text{HTF}=0.9690$, whereas the occluded indoor cluster (\texttt{stanford} $0.7221$, \texttt{sacson} $0.7023$) averages $\text{HTF}=0.7122$---a persistent $\mathbf{0.257}$ \texttt{HTF} gap spanning over one quarter of the $[0,1]$ scale across every phase. \texttt{recon} sits in between ($\text{HTF}=0.7863$, $\text{FRF}=0.5509$), closer to indoor behavior. Because \texttt{Score} multiplies directly by \texttt{FRF} and $(1+\text{HTF})/2$, this geometric gap drives the $>20$-point \texttt{Score} separation between \texttt{tartan\_drive} ($60.32$) and \texttt{stanford} ($39.53$).
+
+Two distinct physical mechanisms explain this indoor fidelity ceiling:
+\begin{itemize}
+    \item \emph{Blind-Corner Occlusion (\texttt{sacson}, \texttt{recon}):} Outdoor domains exhibit narrow per-step yaw excursions ($\pm 0.17\text{\,rad} \approx \pm 9.7^\circ$ on \texttt{tartan\_drive}; $\pm 0.48\text{\,rad} \approx \pm 27.5^\circ$ on \texttt{scand}), yielding smooth trajectories where small local errors rarely invert global heading. Conversely, \texttt{sacson} permits up to $\pm 2.82\text{\,rad}$ ($\approx \pm 161.6^\circ$) per step and \texttt{recon} up to $\pm 1.87\text{\,rad}$ ($\approx \pm 107.1^\circ$). Behind blind indoor corners, the single initial image $I_0$ contains no visual evidence of the post-turn corridor geometry, forcing the model to guess occluded turns from text alone; any missed sharp turn incurs an unrecoverable \texttt{HTF} penalty.
+    \item \emph{The \texttt{stanford} High-SR / Low-FRF Paradox:} \texttt{stanford} breaks a purely turn-magnitude explanation: its per-step yaw range ($\pm 0.63\text{\,rad} \approx \pm 36.1^\circ$) is only slightly wider than \texttt{scand}, and it achieves the \emph{highest} Success Rate of any source ($80.00\%$), yet records the \emph{lowest} \texttt{FRF} ($0.4678$) and low \texttt{HTF} ($0.7221$). The root cause is its fine step granularity: at $0.147\text{\,m/step}$, \texttt{stanford} requires $6.80\text{\,steps/m}$ ($3.6\times$ more steps per meter than \texttt{tartan\_drive}). Because \texttt{FRF} and \texttt{HTF} accumulate along step-indexed waypoints, high step density compounds tiny per-step path jitter into substantial geometric fidelity loss even when the robot terminates inside the goal-success radius.
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+\subsection{Out-of-Fold Acceptance Gating: Honest Negative Result on Phase~I2}
+\label{subsec:oof_gating}
+
+Iterative per-source tuning on finite validation splits risks overfitting post-processing hyperparameters to split-specific noise. To enforce generalization discipline, our Phase~I/I2 protocol partitions validation data into out-of-fold (OOF) splits, tunes parameters on training folds, evaluates on held-out folds, and accepts a candidate configuration only if $\texttt{oof\_delta} > 0$ over the incumbent. Table~\ref{tab:oof_gate} compares the Phase~H \texttt{7b\_tta\_support} reference, accepted Phase~I OOF scores, and a subsequent refinement round (Phase~I2 OOF).
+
+\begin{table}[t]
+\centering
+\caption{Out-of-Fold (OOF) Validation and Acceptance Gate Results Across Phases~H, I, and I2.}
+\label{tab:oof_gate}
+\renewcommand{\arraystretch}{1.14}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}l c c c c c@{}}
+\toprule
+Source & Ph.\,H & Ph.\,I OOF & Ph.\,I2 OOF & \texttt{oof\_delta} & Accept? \\
+\midrule
+\texttt{tartan\_drive}$^\dagger$ & 59.7761 & \textbf{60.3181} & 59.8505 & $-0.4676$ & \texttt{false} \\
+\texttt{scand} & 52.3330 & \textbf{52.5844} & 50.7407 & $-1.8436$ & \texttt{false} \\
+\texttt{recon} & 45.9314 & \textbf{46.0300} & 45.6862 & $-0.3437$ & \texttt{false} \\
+\texttt{stanford} & 38.6333 & \textbf{39.5320} & 38.8017 & $-0.7303$ & \texttt{false} \\
+\texttt{sacson} & 37.3216 & \textbf{38.7296} & 37.5063 & $-1.2233$ & \texttt{false} \\
+\bottomrule
+\multicolumn{6}{@{}l}{\scriptsize $^\dagger$\,\texttt{val\_unseen} ($N=300$); others \texttt{val\_seen} ($N=75$). Gate rule: accept iff $\texttt{oof\_delta}>0$.}
+\end{tabular}
+\end{table}
+
+Two complementary conclusions emerge from Table~\ref{tab:oof_gate}. First, Phase~I improves OOF \texttt{Score} over Phase~H across all $5/5$ sources (from $+0.10$ on \texttt{recon} to $+1.41$ on \texttt{sacson}), confirming that Phase~I's calibrated \texttt{yaw\_shrink}, aggregation modes, and retrieval weighting capture genuine cross-fold signal. Second, when Phase~I2 attempted further coordinate refinement, all $5/5$ sources produced negative \texttt{oof\_delta} values ranging from $-0.3437$ (\texttt{recon}) to $-1.8436$ (\texttt{scand}), triggering automatic rejection (\texttt{false}) across the board.
+
+Crucially, Phase~I2 did not catastrophically collapse: on \texttt{tartan\_drive}, \texttt{stanford}, and \texttt{sacson}, its OOF scores still slightly exceed the Phase~H baseline. Rejecting Phase~I2 is therefore a deliberate exercise in conservative variance control---preventing optimistic in-sample tuning from replacing a lower-variance incumbent. Moreover, the error magnitudes diagnose saturation rather than mere small-sample noise: among identical $N=75$ splits, \texttt{scand} ($-1.8436$) and \texttt{sacson} ($-1.2233$) overfit far more sharply than \texttt{recon} ($-0.3437$), and even the $4\times$ larger unseen \texttt{tartan\_drive} split ($N=300$) degrades by $-0.4676$. Once true post-processing signal saturates (as foreshadowed by the $<0.10$ Phase~H$\to$I gains), additional optimization rounds fit fold-specific noise; retaining OOF-gated Phase~I ensures reported performance reflects expected test-time generalization.
+
+% ------------------------------------------------------------------------------
+\subsection{Failure Mode Taxonomy}
+\label{subsec:failure_taxonomy}
+
+Synthesizing Tables~\ref{tab:main_results}--\ref{tab:oof_gate} and Fig.~\ref{fig:frf_htf_gap}, we classify residual open-loop navigation errors into four distinct metric signatures:
+\begin{enumerate}
+    \item \emph{Route-Length and Stopping-Point Calibration Error:} Characterized by large \texttt{FRF} swings under invariant \texttt{HTF}. This is the primary failure mode mitigated by our pipeline (e.g., \texttt{scand} \texttt{FRF} $+0.0593$, \texttt{SR} $+18.67$\,pp), though asymmetric overshoot penalties induce a controlled \texttt{ATE} trade-off ($+27.9\%$).
+    \item \emph{Occluded Indoor Heading Ceiling:} Characterized by stagnant $\text{HTF}\approx 0.70$--$0.72$ (\texttt{sacson} $0.7023$, \texttt{stanford} $0.7221$) across all configurations. Driven by unseen post-corner geometry ($\pm 2.82\text{\,rad}$ turns) and high step density ($6.80\text{\,steps/m}$), this ceiling is unresponsive to translational post-processing and marks an information-theoretic limit of single-frame open-loop prediction.
+    \item \emph{Long-Horizon Open-Loop ATE Drift:} Characterized on \texttt{tartan\_drive} by monotonically falling \texttt{RPE} ($-17.3\%$) and nearly doubled \texttt{SR} ($24.0\% \to 43.0\%$) alongside a stagnant \texttt{ATE} plateau ($\approx 1.84$). While local stride scale is well calibrated, small angular and velocity biases integrate unchecked over long horizons without closed-loop visual replanning.
+    \item \emph{Non-Monotonic 7B Ensemble Blending:} Characterized on \texttt{recon}, \texttt{sacson}, and \texttt{stanford} by Phase~H/I trailing Phase~G Tuned ($-0.69$ to $-1.42$ points in Phase~H). Dominant 7B member weights can dilute finely tuned 3B stopping boundaries on indoor domains, confirming that ensemble composition must be validated via ablation and OOF gating rather than assumed monotonic with backbone scale.
+\end{enumerate}

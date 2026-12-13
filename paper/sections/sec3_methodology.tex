@@ -1,0 +1,403 @@
+% ==============================================================================
+% SECTION III: METHODOLOGY
+% ==============================================================================
+\section{Methodology}
+\label{sec:method}
+
+To overcome the step-index drift, heading discontinuities, asymmetric length penalties, and cross-embodiment stride disparities of open-loop language-conditioned visual navigation (LCVN), we design a unified metric-aligned training and inference framework built upon \texttt{Qwen2.5-VL}~\cite{bai2025qwen25vl}. Figure~\ref{fig:architecture} illustrates the complete two-stage pipeline, separating end-to-end differentiable training of our parallel trajectory regression head (\texttt{Head B}) from multi-model, source-calibrated inference and out-of-fold (OOF) gated ensembling.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\sffamily\footnotesize,
+    node distance=5mm and 7mm,
+    >=Stealth,
+    box/.style={
+        rectangle, rounded corners=2.5pt, draw=ieeeblue, thick,
+        fill=white, align=center, minimum height=13mm, inner sep=4pt
+    },
+    accentbox/.style={
+        rectangle, rounded corners=2.5pt, draw=ieeeteal, thick,
+        fill=ieeeteal!8, align=center, minimum height=13mm, inner sep=4pt
+    },
+    cyanbox/.style={
+        rectangle, rounded corners=2.5pt, draw=ieeecyan, thick,
+        fill=ieeecyan!8, align=center, minimum height=13mm, inner sep=4pt
+    },
+    gatebox/.style={
+        rectangle, rounded corners=2.5pt, draw=ieeeblue, very thick,
+        fill=ieeeblue!12, align=center, minimum height=13mm, inner sep=4pt
+    },
+    band/.style={
+        rectangle, rounded corners=4pt, draw=ieeeblue!50, dashed, thick,
+        fill=ieeegray, inner sep=7pt
+    },
+    arr/.style={->, thick, draw=ieeeblue},
+    gradarr/.style={->, thick, dashed, draw=ieeeteal}
+]
+
+% ==================== TOP BAND: TRAINING PATH ====================
+\node[box, text width=27mm] (t_in) {
+    \textbf{Multimodal Input}\\
+    RGB $I_0$, Text $L$,\\
+    Source $\text{src}$
+};
+
+\node[box, text width=34mm, right=of t_in] (t_vlm) {
+    \textbf{Qwen2.5-VL (3B/7B)}\\
+    In-Place LLM LoRA\\
+    ($r{=}16, \alpha{=}32$; ViT frozen)
+};
+
+\node[cyanbox, text width=30mm, right=of t_vlm] (t_q) {
+    \textbf{Action Queries}\\
+    Append $Q{=}32$ Tokens\\
+    $\mathbf{E}_Q \in \mathbb{R}^{32 \times H}$
+};
+
+\node[box, text width=35mm, right=of t_q] (t_head) {
+    \textbf{TrajectoryRegression\-Head}\\
+    Opt.\ \texttt{TemporalEncoder} +\\
+    2-Block \texttt{MLPResNet} $\to (B,32,4)$
+};
+
+\node[accentbox, text width=38mm, right=of t_head] (t_loss) {
+    \textbf{Metric-Aware Losses}\\
+    Pose SL1 + Stop BCE\\
+    $\mathcal{L}_{\text{metric}}$ ($\beta_{\text{over}}{=}2.5$) + $\mathcal{L}_{\text{act}}$ + $\mathcal{L}_{\text{FRF}}$
+};
+
+\draw[arr] (t_in) -- (t_vlm);
+\draw[arr] (t_vlm) -- (t_q);
+\draw[arr] (t_q) -- (t_head);
+\draw[arr] (t_head) -- (t_loss);
+
+% Gradient feedback path
+\draw[gradarr] (t_loss.south) -- ++(0,-4.5mm) -| node[pos=0.25, below, font=\sffamily\scriptsize, text=ieeeteal] {Backpropagate gradients to LLM LoRA + Query Tokens + Regression Head} (t_head.south);
+\draw[gradarr] (t_loss.south) -- ++(0,-4.5mm) -| (t_q.south);
+\draw[gradarr] (t_loss.south) -- ++(0,-4.5mm) -| (t_vlm.south);
+
+% Training container label anchor
+\node[anchor=south west, font=\sffamily\footnotesize\bfseries, text=ieeeblue] (t_lbl) at ($(t_in.north west)+(0,2.5mm)$) {(a) Training Path: Parallel Continuous Regression with Metric-Aligned Supervision};
+
+\coordinate (t_bot) at ($(t_loss.south)+(0,-7.5mm)$);
+\node[band, fit=(t_lbl)(t_in)(t_vlm)(t_q)(t_head)(t_loss)(t_bot)] (train_band) {};
+
+% Re-draw top nodes & arrows above background band
+\node[box, text width=27mm] at (t_in) {\textbf{Multimodal Input}\\RGB $I_0$, Text $L$,\\Source $\text{src}$};
+\node[box, text width=34mm] at (t_vlm) {\textbf{Qwen2.5-VL (3B/7B)}\\In-Place LLM LoRA\\($r{=}16, \alpha{=}32$; ViT frozen)};
+\node[cyanbox, text width=30mm] at (t_q) {\textbf{Action Queries}\\Append $Q{=}32$ Tokens\\$\mathbf{E}_Q \in \mathbb{R}^{32 \times H}$};
+\node[box, text width=35mm] at (t_head) {\textbf{TrajectoryRegression\-Head}\\Opt.\ \texttt{TemporalEncoder} +\\2-Block \texttt{MLPResNet} $\to (B,32,4)$};
+\node[accentbox, text width=38mm] at (t_loss) {\textbf{Metric-Aware Losses}\\Pose SL1 + Stop BCE\\$\mathcal{L}_{\text{metric}}$ ($\beta_{\text{over}}{=}2.5$) + $\mathcal{L}_{\text{act}}$ + $\mathcal{L}_{\text{FRF}}$};
+\node[anchor=south west, font=\sffamily\footnotesize\bfseries, text=ieeeblue] at (t_lbl.south west) {(a) Training Path: Parallel Continuous Regression with Metric-Aligned Supervision};
+\draw[arr] (t_in) -- (t_vlm);
+\draw[arr] (t_vlm) -- (t_q);
+\draw[arr] (t_q) -- (t_head);
+\draw[arr] (t_head) -- (t_loss);
+\draw[gradarr] (t_loss.south) -- ++(0,-4.5mm) -| node[pos=0.25, below, font=\sffamily\scriptsize, text=ieeeteal] {Backpropagate gradients to LLM LoRA + Query Tokens + Regression Head} (t_head.south);
+\draw[gradarr] (t_loss.south) -- ++(0,-4.5mm) -| (t_q.south);
+\draw[gradarr] (t_loss.south) -- ++(0,-4.5mm) -| (t_vlm.south);
+
+% ==================== BOTTOM BAND: INFERENCE PATH ====================
+\node[box, text width=36mm, anchor=north west] (i_ens) at ($(t_in.south west)+(0,-30mm)$) {
+    \textbf{6-Model Ensemble + TTA}\\
+    \texttt{merged24k}, \texttt{e2e}, \texttt{v2\_392}$\pm$M,\\
+    \texttt{qwen7b}$\pm$M (sym.\ weights)
+};
+
+\node[cyanbox, text width=32mm, right=of i_ens] (i_pool) {
+    \textbf{Style-Triplet Pooling}\\
+    Detail-Weighted Pose \&\\
+    Circular-Yaw Consensus
+};
+
+\node[box, text width=34mm, right=of i_pool] (i_mbr) {
+    \textbf{Pooled MBR Decoding}\\
+    $\arg\max_{c \in \mathcal{C}} U(c)$ over\\
+    Blends, $\tau_{\text{stop}}\!\pm\!0.10$, Ret.
+};
+
+\node[accentbox, text width=37mm, right=of i_mbr] (i_post) {
+    \textbf{Per-Source \texttt{cross\_scale}}\\
+    $s_{\text{src}}\!\cdot\!\texttt{step\_mult}$, Unwrap Yaw,\\
+    Deadband, Shrink $\alpha$, Cap
+};
+
+\node[gatebox, text width=27mm, right=of i_post] (i_gate) {
+    \textbf{OOF Gate}\\
+    Accept iff\\
+    $\Delta_{\text{OOF}} > 0 \to \hat{\mathcal{A}}^*$
+};
+
+\node[anchor=south west, font=\sffamily\footnotesize\bfseries, text=ieeeblue] (i_lbl) at ($(i_ens.north west)+(0,2.5mm)$) {(b) Inference and Ensembling Path: Cross-Embodiment Calibration and Out-of-Fold Gated Decoding};
+
+\node[band, fit=(i_lbl)(i_ens)(i_pool)(i_mbr)(i_post)(i_gate)] (infer_band) {};
+
+% Re-draw bottom nodes & arrows above background band
+\node[box, text width=36mm] at (i_ens) {\textbf{6-Model Ensemble + TTA}\\\texttt{merged24k}, \texttt{e2e}, \texttt{v2\_392}$\pm$M,\\\texttt{qwen7b}$\pm$M (sym.\ weights)};
+\node[cyanbox, text width=32mm] at (i_pool) {\textbf{Style-Triplet Pooling}\\Detail-Weighted Pose \&\\Circular-Yaw Consensus};
+\node[box, text width=34mm] at (i_mbr) {\textbf{Pooled MBR Decoding}\\$\arg\max_{c \in \mathcal{C}} U(c)$ over\\Blends, $\tau_{\text{stop}}\!\pm\!0.10$, Ret.};
+\node[accentbox, text width=37mm] at (i_post) {\textbf{Per-Source \texttt{cross\_scale}}\\$s_{\text{src}}\!\cdot\!\texttt{step\_mult}$, Unwrap Yaw,\\Deadband, Shrink $\alpha$, Cap};
+\node[gatebox, text width=27mm] at (i_gate) {\textbf{OOF Gate}\\Accept iff\\$\Delta_{\text{OOF}} > 0 \to \hat{\mathcal{A}}^*$};
+\node[anchor=south west, font=\sffamily\footnotesize\bfseries, text=ieeeblue] at (i_lbl.south west) {(b) Inference and Ensembling Path: Cross-Embodiment Calibration and Out-of-Fold Gated Decoding};
+
+\draw[arr] (i_ens) -- (i_pool);
+\draw[arr] (i_pool) -- (i_mbr);
+\draw[arr] (i_mbr) -- (i_post);
+\draw[arr] (i_post) -- (i_gate);
+
+% Link from training band to inference band
+\draw[->, very thick, draw=ieeeblue] (train_band.south) -- node[right, font=\sffamily\scriptsize\bfseries, text=ieeeblue] {Frozen Checkpoints (3B / 7B + Mirror TTA Caches)} (infer_band.north);
+
+\end{tikzpicture}%
+}
+\caption{End-to-end architecture of our metric-aligned open-loop visual navigation framework. \textbf{(a)}~During training, \texttt{Qwen2.5-VL} (3B/7B) with in-place LLM LoRA encodes the initial RGB image $I_0$, instruction $L$, and $Q=32$ learnable action queries into a parallel \texttt{TrajectoryRegressionHead}, supervised by differentiable metric-aware and action-frame losses. \textbf{(b)}~At inference, six cross-scale and mirror-augmented models are combined with enforced mirror-pair symmetry, style-triplet consensus pooling, pooled Minimum Bayes Risk (MBR) decoding, per-source \texttt{cross\_scale} post-processing, and an automated out-of-fold (OOF) acceptance gate.}
+\label{fig:architecture}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\subsection{Problem Formulation and Mathematical Analysis of the WorldNav Composite Score}
+\label{sec:method_problem}
+
+In open-loop LCVN~\cite{lcvn2026dataset}, an embodied agent receives a single initial egocentric RGB observation $I_0$, a natural-language instruction $L$, and a robot source identifier $\text{src} \in \{\texttt{tartan\_drive}, \texttt{recon}, \texttt{scand}, \texttt{sacson}, \texttt{stanford}\}$. Without intermediate visual observations or closed-loop replanning, the policy must emit a variable-length sequence of local-frame motion increments $\hat{\mathcal{A}} = \{(\Delta x_t, \Delta y_t, \Delta\psi_t)\}_{t=1}^{T}$ with $1 \le T \le 26$. Starting from the canonical origin $(x_0, y_0, \psi_0) = (0, 0, 0)$, the predicted actions integrate into an absolute planar trajectory $\hat{\mathcal{P}} = \{(\hat{x}_t, \hat{y}_t)\}_{t=0}^{T}$ and heading sequence $\{\hat{\psi}_t\}_{t=0}^{T}$ via $\mathrm{SE}(2)$ dead-reckoning:
+\begin{align}
+\hat{x}_t &= \hat{x}_{t-1} + \cos(\hat{\psi}_{t-1})\,\Delta x_t - \sin(\hat{\psi}_{t-1})\,\Delta y_t, \label{eq:kin_x} \\
+\hat{y}_t &= \hat{y}_{t-1} + \sin(\hat{\psi}_{t-1})\,\Delta x_t + \cos(\hat{\psi}_{t-1})\,\Delta y_t, \label{eq:kin_y} \\
+\hat{\psi}_t &= \hat{\psi}_{t-1} + \Delta\psi_t. \label{eq:kin_yaw}
+\end{align}
+
+Because heterogeneous robot platforms exhibit a $3.6\times$ disparity in physical stride length (from $s_{\texttt{stanford}} = 0.147$\,m/step to $s_{\texttt{tartan\_drive}} = 0.523$\,m/step), we train our regression head in a \emph{source-normalized local pose frame}. Given raw global positions $\{(x_t^g, y_t^g)\}_{t=0}^{T^*}$ and yaws $\{\psi_t^g\}_{t=0}^{T^*}$, we rotate displacements by $-\psi_0^g$, divide planar coordinates by the embodiment median step scale $s_{\text{src}}$, and unwrap heading continuously:
+\begin{align}
+\begin{bmatrix} x_t \\ y_t \end{bmatrix} &= \frac{1}{s_{\text{src}}} R(-\psi_0^g)
+\begin{bmatrix} x_t^g - x_0^g \\ y_t^g - y_0^g \end{bmatrix}, \label{eq:norm_xy} \\
+\psi_t &= \mathrm{unwrap}(\psi_t^g) - \psi_0^g, \label{eq:norm_yaw}
+\end{align}
+where $R(\theta) = \bigl[\begin{smallmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{smallmatrix}\bigr]$ and $\mathrm{unwrap}(\cdot)$ accumulates wrapped increments $\mathrm{atan2}(\sin\Delta, \cos\Delta) \in [-\pi, \pi)$ to eliminate $\pm\pi$ discontinuities. This scale-invariant target space enables a single VLM backbone to share geometric representations across embodiments~\cite{shah2023gnm, shah2023vint}.
+
+Episode performance is governed by the official WorldNav composite score (reported on a $0$--$100$ scale):
+\begin{align}
+\text{score}_i &= 100 \cdot \text{FRF}_i \cdot \frac{1 + \text{HTF}_i}{2} \nonumber \\
+&\quad \times \left(0.70 + 0.10\,\text{SR}_i + \frac{0.10}{1 + \text{ATE}_i} + \frac{0.10}{1 + \text{RPE}_i}\right).
+\label{eq:score}
+\end{align}
+Each component imposes a distinct geometric constraint:
+\begin{enumerate}
+\item \textbf{Success Rate ($\text{SR}_i$):} Binary endpoint arrival within a goal tolerance radius, $\text{SR}_i = \mathbb{I}\!\left[\|\hat{\mathbf{p}}_T - \mathbf{p}_{T^*}^*\|_2 < \max(\bar{\ell}_{\text{ref}}, 1.5)\right]$, where $\bar{\ell}_{\text{ref}}$ is the reference mean step length.
+\item \textbf{Absolute and Relative Errors ($\text{ATE}_i, \text{RPE}_i$):} Step-index-aligned RMSE over reference indices $j \in \{1, \dots, T^*\}$ (clamping predicted indices to $j' = \min(j, T)$ and letting $\Delta\hat{\mathbf{p}}_{j'} = \hat{\mathbf{p}}_{j'} - \hat{\mathbf{p}}_{(j-1)'}$, $\Delta\mathbf{p}_j^* = \mathbf{p}_j^* - \mathbf{p}_{j-1}^*$):
+\begin{align}
+\text{ATE}_i &= \sqrt{\frac{1}{T^*} \sum_{j=1}^{T^*} \|\hat{\mathbf{p}}_{j'} - \mathbf{p}_j^*\|_2^2}, \\
+\text{RPE}_i &= \sqrt{\frac{1}{T^*} \sum_{j=1}^{T^*} \|\Delta\hat{\mathbf{p}}_{j'} - \Delta\mathbf{p}_j^*\|_2^2}.
+\end{align}
+\item \textbf{Full Route Fidelity ($\text{FRF}_i$):} Combines span-normalized Fr\'echet curve distance $d_F(\hat{\mathcal{P}}, \mathcal{P}^*)$ with a one-sided excess-travel penalty:
+\begin{align}
+\text{FRF}_i &= \max\!\left(0,\, 1 - \frac{d_F(\hat{\mathcal{P}}, \mathcal{P}^*)}{\mathrm{span}(\mathcal{P}^*)}\right) \nonumber \\
+&\quad \times \min\!\left(1,\, \frac{L_{\text{ref}}}{L_{\text{pred}}}\right),
+\label{eq:frf}
+\end{align}
+where $\mathrm{span}(\mathcal{P}^*) = \max_j \|\mathbf{p}_j^* - \mathbf{p}_0^*\|_2$, and $L_{\text{ref}}, L_{\text{pred}}$ denote total planar arc lengths.
+\item \textbf{Heading and Turn Fidelity ($\text{HTF}_i$):} Evaluates arc-length-aligned heading error $e_{\text{move}}$ and penalizes spurious sign-flipped yaw oscillations via a turn cost $c_{\text{turn}}$:
+\begin{equation}
+\text{HTF}_i = \min\!\left(1,\, \frac{\max(0,\, 1 - e_{\text{move}})}{1 + c_{\text{turn}}}\right).
+\label{eq:htf}
+\end{equation}
+\end{enumerate}
+
+A critical structural property of~\eqref{eq:score} is that $\text{FRF}_i$ acts as a \emph{global multiplicative gate} with severe length asymmetry. Consider a collinear trajectory scaled by factor $k = L_{\text{pred}} / L_{\text{ref}}$ along the true direction, so that $d_F = |k - 1|\,L_{\text{ref}}$ and $\mathrm{span}(\mathcal{P}^*) = L_{\text{ref}}$. Substituting into~\eqref{eq:frf} yields a piecewise-asymmetric profile:
+\begin{equation}
+\text{FRF}(k) =
+\begin{cases}
+k, & 0 \le k \le 1, \\
+\max\!\left(0,\, \dfrac{2 - k}{k}\right), & k > 1.
+\end{cases}
+\label{eq:frf_asym}
+\end{equation}
+At the optimum $k = 1$, the left derivative is $\partial_- \text{FRF}(1) = +1$, whereas the right derivative is $\partial_+ \text{FRF}(1) = -2$: locally, \emph{overshooting the route incurs twice the FRF penalty of an identical undershoot}. Table~\ref{tab:frf_asymmetry} quantifies this cliff across $k \in \{0.8, 0.9, 1.0, 1.1, 1.2\}$: a $+20\%$ overshoot drops FRF to $0.67$ ($-0.33$), whereas a $-20\%$ undershoot retains $0.80$ ($-0.20$). Standard symmetric $L_1$/$L_2$ regression losses are blind to this asymmetry, motivating both our asymmetric length loss ($\beta_{\text{over}} = 2.5$) in Section~\ref{sec:method_losses} and conservative length shrinking ($\alpha_{\text{shrink}} \le 0.98$) in Section~\ref{sec:method_inference}.
+
+\begin{table}[t]
+\centering
+\caption{Analytical FRF Length Asymmetry for a Collinear Trajectory Scaled by $k = L_{\text{pred}} / L_{\text{ref}}$ Under~\eqref{eq:frf_asym}.}
+\label{tab:frf_asymmetry}
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Scale $k$ & Shape $1{-}|k{-}1|$ & Length $\min(1, 1/k)$ & $\text{FRF}(k)$ & Penalty $\Delta\text{FRF}$ \\
+\midrule
+0.80 & 0.80 & 1.00 & \textbf{0.80} & $-0.20$ \\
+0.90 & 0.90 & 1.00 & \textbf{0.90} & $-0.10$ \\
+1.00 & 1.00 & 1.00 & \textbf{1.00} & $\phantom{-}0.00$ \\
+1.10 & 0.90 & 0.91 & \textbf{0.82} & $-0.18$ \\
+1.20 & 0.80 & 0.83 & \textbf{0.67} & $-0.33$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+\subsection{Backbone, In-Place LoRA, and Parallel Trajectory Regression Head (Head B)}
+\label{sec:method_arch}
+
+Early Vision--Language--Action (VLA) models decode robot actions autoregressively as discretized text tokens~\cite{kim2024openvla}, which in open-loop navigation suffers from exposure bias, step-index drift under sparse waypoints, and sequential decoding latency. Inspired by OpenVLA-OFT~\cite{kim2025openvlaoft}, we replace autoregressive action generation with a single-pass parallel continuous regression architecture (\texttt{Head B}) built on top of \texttt{Qwen2.5-VL-3B-Instruct} ($H = 2048$) and \texttt{Qwen2.5-VL-7B-Instruct} ($H = 3584$)~\cite{bai2025qwen25vl}.
+
+\subsubsection{In-Place LLM LoRA with Vision-Tower Exclusion}
+To adapt the pretrained multimodal backbone efficiently while preserving the exact module tree required by our wrapper (\texttt{HeadBModel} invokes \texttt{base\_model.model} and \texttt{get\_input\_embeddings} directly), we inject low-rank adapters~\cite{hu2022lora} \emph{in place} via \texttt{inject\_head\_b\_lora} (backed by PEFT's \texttt{inject\_adapter\_in\_model}) rather than wrapping the model in a proxy container. We configure rank $r = 16$, scaling $\alpha = 32$ ($\alpha / r = 2.0$), and $\texttt{bias} = \text{"none"}$ across all seven language-model linear projections (\texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, \texttt{o\_proj}, \texttt{gate\_proj}, \texttt{up\_proj}, \texttt{down\_proj}).
+
+Crucially, Qwen2.5-VL's ViT vision encoder also names its feed-forward layers \texttt{gate\_proj}, \texttt{up\_proj}, and \texttt{down\_proj}. Na\"ive substring matching would inadvertently unfreeze vision MLP blocks and distort pretrained spatial features. We therefore filter target modules using a negative-lookahead regular expression:
+\begin{center}
+\scriptsize
+\texttt{\textasciicircum(?!.*visual).*\textbackslash.(q\_proj|k\_proj|v\_proj|o\_proj|}\\
+\texttt{gate\_proj|up\_proj|down\_proj)\$}
+\end{center}
+After injection, every non-LoRA backbone weight is explicitly frozen (\allowbreak\texttt{requires\_grad}\allowbreak~=~\allowbreak\texttt{("lora\_" in name)}), restricting trainable parameters solely to the LLM low-rank adapters and the regression head.
+
+\subsubsection{Learnable Action Query Tokens}
+Given the tokenized multimodal prompt containing visual placeholder tokens for $I_0$ and the natural-language instruction $L$, we first compute the fused input embeddings $\mathbf{X}_{\text{ctx}} \in \mathbb{R}^{B \times N \times H}$ (scattering ViT visual features into image token positions). We then append $Q = 32$ learnable action query embeddings $\mathbf{E}_Q \in \mathbb{R}^{Q \times H}$, initialized from $\mathcal{N}(0, 0.02^2)$, along the sequence dimension:
+\begin{equation}
+\mathbf{X}_{\text{in}} = \left[\mathbf{X}_{\text{ctx}};\; \mathbf{1}_B \otimes \mathbf{E}_Q\right] \in \mathbb{R}^{B \times (N + Q) \times H},
+\label{eq:query_concat}
+\end{equation}
+extending the attention mask with $Q$ trailing ones so each query attends freely to the full visual-linguistic context in a single forward pass. The final $Q$ hidden states are sliced from the last transformer layer,
+\begin{equation}
+\mathbf{H}_Q = \mathrm{VLM}(\mathbf{X}_{\text{in}})_{[:,\, -Q:,\, :]} \in \mathbb{R}^{B \times Q \times H}.
+\end{equation}
+
+\subsubsection{Optional TemporalEncoder and Two-Block MLPResNet}
+The query states $\mathbf{H}_Q$ are decoded by \texttt{TrajectoryRegressionHead}. When inter-step temporal mixing is enabled (\texttt{temporal\_layers} $> 0$), we add learnable step positional embeddings $\mathbf{P}_Q \in \mathbb{R}^{1 \times Q \times H}$ and apply a stack of pre-LayerNorm Transformer encoder layers ($d_{\text{model}} = H$, $8$ attention heads, feed-forward width $2H$, GELU activation) before dropout ($p = 0.1$):
+\begin{equation}
+\tilde{\mathbf{H}}_Q = \mathrm{Dropout}\!\left(\mathrm{TemporalEncoder}(\mathbf{H}_Q + \mathbf{P}_Q)\right).
+\end{equation}
+Each query representation $\tilde{\mathbf{h}}_t \in \mathbb{R}^{H}$ is then projected through a two-block residual MLP (\texttt{MLPResNet}) for $\ell \in \{1, 2\}$:
+\begin{align}
+\mathbf{u}^{(0)} &= \mathrm{ReLU}\!\left(\mathbf{W}_{\text{in}}\,\mathrm{LN}_1(\tilde{\mathbf{h}}_t) + \mathbf{b}_{\text{in}}\right), \\
+\mathbf{u}^{(\ell)} &= \mathbf{u}^{(\ell-1)} + \mathrm{ReLU}\!\left(\mathbf{W}_\ell\,\mathrm{LN}(\mathbf{u}^{(\ell-1)}) + \mathbf{b}_\ell\right), \\
+\hat{\mathbf{y}}_t &= \mathbf{W}_{\text{out}}\,\mathrm{LN}_2(\mathbf{u}^{(2)}) + \mathbf{b}_{\text{out}} \in \mathbb{R}^{4}.
+\end{align}
+Stacking across all $Q = 32$ queries produces a tensor $\hat{\mathbf{Y}} \in \mathbb{R}^{B \times 32 \times 4}$, which is split into normalized local poses $\hat{\mathbf{p}}_t = (\hat{x}_t, \hat{y}_t, \hat{\psi}_t)$ and per-step stopping logits $\hat{z}_t^{\text{stop}}$. Predicting all $32$ future waypoints and stop probabilities in parallel eliminates autoregressive error compounding and covers the full $T \le 26$ LCVN horizon with headroom.
+
+% ------------------------------------------------------------------------------
+\subsection{Differentiable Metric-Aware and Action-Frame Losses}
+\label{sec:method_losses}
+
+Training solely with coordinate-wise regression under-optimizes~\eqref{eq:score} because pointwise pose error ignores route-length asymmetry, heading periodicity, and local egocentric kinematics. We therefore construct a multi-term differentiable objective in \texttt{head\_b\_loss.py} that directly mirrors each factor of the WorldNav metric. Let $m_{b,t} \in \{0, 1\}$ denote the validity mask for batch item $b \in \{1, \dots, B\}$ at query step $t \in \{1, \dots, Q\}$, with $M = \max\!\left(\sum_{b,t} m_{b,t},\, 1\right)$.
+
+\subsubsection{Base Pose Regression and Stop Classification}
+Valid normalized poses are supervised with masked SmoothL1 loss ($\ell_{\delta=1}$), while all $Q$ slots receive binary cross-entropy stop supervision against target $s_{b,t} \in \{0, 1\}$ (equal to $1$ at and beyond the episode's stopping index):
+\begin{align}
+\mathcal{L}_{\text{pose}} &= \frac{1}{3M} \sum_{b=1}^{B} \sum_{t=1}^{Q} m_{b,t} \sum_{c \in \{x,y,\psi\}} \ell_1\!\left(\hat{p}_{b,t,c} - p_{b,t,c}\right), \label{eq:l_pose} \\
+\mathcal{L}_{\text{stop}} &= \frac{1}{BQ} \sum_{b=1}^{B} \sum_{t=1}^{Q} \mathrm{BCEWithLogits}\!\left(\hat{z}_{b,t}^{\text{stop}},\, s_{b,t}\right). \label{eq:l_stop}
+\end{align}
+
+\subsubsection{Metric-Aware Loss (\texttt{metric\_aware\_loss})}
+Prepending the fixed origin $\hat{\mathbf{p}}_{b,0} = \mathbf{p}_{b,0} = \mathbf{0}$ to form trajectories of length $Q+1$, we define consecutive pose increments $\Delta\hat{\mathbf{p}}_{b,t} = \hat{\mathbf{p}}_{b,t} - \hat{\mathbf{p}}_{b,t-1}$ and $\Delta\mathbf{p}_{b,t} = \mathbf{p}_{b,t} - \mathbf{p}_{b,t-1}$. The metric-aware objective combines three terms:
+\begin{equation}
+\mathcal{L}_{\text{metric}} = w_{\text{step}}\,\mathcal{L}_{\text{step}} + w_{\text{len}}\,\mathcal{L}_{\text{len}} + w_{\text{head}}\,\mathcal{L}_{\text{head}},
+\label{eq:l_metric}
+\end{equation}
+with default weights $(w_{\text{step}}, w_{\text{len}}, w_{\text{head}}) = (1.0, 0.5, 0.5)$:
+\begin{itemize}
+\item \emph{Step-Delta Loss ($\mathcal{L}_{\text{step}}$, RPE surrogate):} Masked SmoothL1 over consecutive pose increments,
+\begin{equation}
+\mathcal{L}_{\text{step}} = \frac{1}{3M} \sum_{b=1}^{B} \sum_{t=1}^{Q} m_{b,t} \sum_{c \in \{x,y,\psi\}} \ell_1\!\left(\Delta\hat{p}_{b,t,c} - \Delta p_{b,t,c}\right).
+\end{equation}
+\item \emph{Asymmetric Route-Length Loss ($\mathcal{L}_{\text{len}}$, FRF surrogate):} Computing predicted and reference planar arc lengths $\hat{L}_b = \sum_{t=1}^{Q} m_{b,t}\sqrt{\Delta\hat{x}_{b,t}^2 + \Delta\hat{y}_{b,t}^2 + \epsilon}$ and $L_b^* = \sum_{t=1}^{Q} m_{b,t}\sqrt{\Delta x_{b,t}^2 + \Delta y_{b,t}^2 + \epsilon}$ ($\epsilon = 10^{-8}$), normalized by $D_b = \max(L_b^*, 1.0)$, we penalize excess length $\beta_{\text{over}} = 2.5$ times more heavily than undershoot:
+\begin{equation}
+\mathcal{L}_{\text{len}} = \frac{1}{B} \sum_{b=1}^{B} \left(\beta_{\text{over}}\,\frac{[\hat{L}_b - L_b^*]_+}{D_b} + \frac{[L_b^* - \hat{L}_b]_+}{D_b}\right),
+\label{eq:l_len}
+\end{equation}
+where $[u]_+ = \max(0, u)$. Setting $\beta_{\text{over}} = 2.5$ directly counters the $2\times$ FRF overshoot slope derived in Section~\ref{sec:method_problem}.
+\item \emph{Cosine Heading Loss ($\mathcal{L}_{\text{head}}$, HTF surrogate):} A smooth, wrap-invariant angular alignment term:
+\begin{equation}
+\mathcal{L}_{\text{head}} = \frac{1}{M} \sum_{b=1}^{B} \sum_{t=1}^{Q} m_{b,t}\left(1 - \cos(\hat{\psi}_{b,t} - \psi_{b,t})\right).
+\label{eq:l_head}
+\end{equation}
+\end{itemize}
+
+\subsubsection{Action-Frame and Endpoint Loss (\texttt{action\_frame\_loss})}
+Because evaluation integrates local robot-frame commands via~\eqref{eq:kin_x}--\eqref{eq:kin_yaw}, small global-frame errors can induce large lateral drift when rotated into the agent's instantaneous heading. We transform each consecutive displacement into the frame of its preceding heading via $R(-\psi_{t-1})$:
+\begin{align}
+\begin{bmatrix} \Delta\hat{x}_{b,t}^{\text{loc}} \\ \Delta\hat{y}_{b,t}^{\text{loc}} \end{bmatrix}
+&= R(-\hat{\psi}_{b,t-1})
+\begin{bmatrix} \Delta\hat{x}_{b,t} \\ \Delta\hat{y}_{b,t} \end{bmatrix}, \label{eq:rot_pred} \\
+\begin{bmatrix} \Delta x_{b,t}^{\text{loc}} \\ \Delta y_{b,t}^{\text{loc}} \end{bmatrix}
+&= R(-\psi_{b,t-1})
+\begin{bmatrix} \Delta x_{b,t} \\ \Delta y_{b,t} \end{bmatrix}, \label{eq:rot_gt}
+\end{align}
+forming local action tuples
+\[
+\hat{\mathbf{a}}_{b,t} = (\Delta\hat{x}_{b,t}^{\text{loc}}, \Delta\hat{y}_{b,t}^{\text{loc}}, \Delta\hat{\psi}_{b,t}), \qquad
+\mathbf{a}_{b,t} = (\Delta x_{b,t}^{\text{loc}}, \Delta y_{b,t}^{\text{loc}}, \Delta\psi_{b,t}).
+\]
+Letting $T_b = \sum_{t=1}^{Q} m_{b,t}$ be the final valid index ($B_+ = \max(\sum_b \mathbb{I}[T_b > 0], 1)$), we supervise both per-step local actions and the terminal endpoint to anchor SR and Fr\'echet boundary matching:
+\begin{align}
+\mathcal{L}_{\text{local}} &= \frac{1}{3M} \sum_{b=1}^{B} \sum_{t=1}^{Q} m_{b,t} \sum_{c=1}^{3} \ell_1\!\left(\hat{a}_{b,t,c} - a_{b,t,c}\right), \\
+\mathcal{L}_{\text{end}} &= \frac{1}{2B_+} \sum_{b:\,T_b > 0} \sum_{c \in \{x,y\}} \ell_1\!\left(\hat{p}_{b,T_b,c} - p_{b,T_b,c}\right), \\
+\mathcal{L}_{\text{act}} &= \mathcal{L}_{\text{local}} + w_{\text{end}}\,\mathcal{L}_{\text{end}}, \quad w_{\text{end}} = 1.0. \label{eq:l_act}
+\end{align}
+
+\subsubsection{Differentiable FRF Proxy and Total Objective}
+For our 7B flagship model (\texttt{head\_b\_qwen7b\_frf}), we optionally add a smooth LogSumExp approximation of span-normalized maximum planar error (\texttt{frf\_proxy\_loss}, $\beta = 4.0$) to suppress worst-case trajectory kinks:
+\begin{align}
+\mathcal{L}_{\text{FRF}} &= \frac{1}{\beta B} \sum_{b=1}^{B} \log \sum_{t:\,m_{b,t}=1} \exp\!\Bigg(\beta\,\frac{\|\hat{\mathbf{p}}_{b,t}^{\text{xy}} - \mathbf{p}_{b,t}^{\text{xy}}\|_2}{\max(\mathrm{span}_b, 1.0)}\Bigg).
+\end{align}
+Combining all components yields the full training loss:
+\begin{align}
+\mathcal{L}_{\text{total}} &= \mathcal{L}_{\text{pose}} + w_{\text{stop}}\mathcal{L}_{\text{stop}} + \mathcal{L}_{\text{metric}} \nonumber \\
+&\quad + w_{\text{act}}\mathcal{L}_{\text{act}} + w_{\text{frf}}\mathcal{L}_{\text{FRF}}.
+\label{eq:l_total}
+\end{align}
+
+% ------------------------------------------------------------------------------
+\subsection{Inference Post-Processing, Mirror TTA, Six-Model Pooled MBR, Cross-Scale Adaptation, and OOF Gating}
+\label{sec:method_inference}
+
+At test time, raw normalized predictions $(\hat{\mathbf{p}}_{1:Q}, \hat{\mathbf{z}}_{1:Q}^{\text{stop}})$ pass through a structured multi-model inference and validation pipeline engineered to maximize~\eqref{eq:score} without overfitting.
+
+\subsubsection{Mirror Test-Time Augmentation (Mirror TTA)}
+Navigation geometry is reflection-symmetric across the initial forward axis. For each input episode $(I_0, L)$, Mirror TTA constructs a horizontally flipped image $\tilde{I}_0 = \mathrm{Mirror}_x(I_0)$ and swaps directional lexemes (\textit{left} $\leftrightarrow$ \textit{right}, preserving capitalization) in $L$ to obtain $\tilde{L}$. After running \texttt{Head B} on $(\tilde{I}_0, \tilde{L})$, the predicted normalized poses are un-mirrored back into the original frame via $(\hat{x}_t, \hat{y}_t, \hat{\psi}_t) \mapsto (\hat{x}_t, -\hat{y}_t, -\hat{\psi}_t)$ while stop probabilities remain unchanged.
+
+\subsubsection{Six-Model Cross-Scale Ensemble with Symmetric Mirror Weights}
+We combine six diverse prediction caches spanning two model scales (3B and 7B), two input resolutions ($256^2$ and $392^2$), and Mirror TTA:
+\begin{align}
+\mathcal{M} = \big\{&\texttt{merged24k},\, \texttt{e2e},\, \texttt{v2\_392},\, \texttt{v2\_392\_mirror}, \nonumber \\
+&\texttt{qwen7b},\, \texttt{qwen7b\_mirror}\big\}.
+\end{align}
+To guarantee zero left/right directional bias during hyperparameter search, \texttt{SourceConfig.normalized} strictly enforces mirror-pair weight symmetry before normalizing $\sum_{m=1}^{6} w_m = 1$:
+\begin{equation}
+w_3 = w_4 = \frac{w_3 + w_4}{2}, \qquad w_5 = w_6 = \frac{w_5 + w_6}{2},
+\label{eq:mirror_sym}
+\end{equation}
+pairing (\texttt{v2\_392}, \texttt{v2\_392\_mirror}) and (\texttt{qwen7b}, \texttt{qwen7b\_mirror}). Raw normalized poses and stop probabilities are linearly blended across $\mathcal{M}$ prior to truncation.
+
+\subsubsection{Style-Triplet Consensus Pooling}
+In \texttt{fly1113/LCVN}, each physical trajectory appears as a style triplet sharing the exact initial image $I_0$ paired with three linguistic phrasings (\textit{concise}, \textit{intricate}, \textit{landmark-grounded}). Grouping episodes by SHA-256 image digest (or path prefix fallback), we weight each style $i \in \{1, 2, 3\}$ by its lexical detail score $u_i \propto \max(1, |\text{words}_i| + 5\,|\text{clues}_i|)^{0.7}$ ($\sum_i u_i = 1$), where $\text{clues}_i$ counts directional and numeric keywords. Before stop truncation, we compute a consensus trajectory $(\bar{\mathbf{p}}_t, \bar{s}_t)$ using linear averaging for $(x, y, s)$ and a circular mean over unwrapped yaws:
+\begin{equation}
+\bar{\psi}_t = \mathrm{atan2}\!\left(\sum_{i} u_i \sin\hat{\psi}_{i,t},\; \sum_{i} u_i \cos\hat{\psi}_{i,t}\right),
+\end{equation}
+and blend each member toward the consensus with either a fixed source weight $\alpha_{\text{pool}}$ or an adaptive detail-dependent weight $\alpha_i = \mathrm{clip}(0.95 - 1.2\,u_i,\, 0.35,\, 0.75)$ so concise prompts lean more strongly on detailed siblings.
+
+\subsubsection{Pooled Minimum Bayes Risk (MBR) Decoding}
+Linear averaging in pose space can produce invalid intermediate trajectories when models disagree on a multi-modal turn (e.g., passing left vs.\ right around an obstacle). Following Minimum Bayes Risk decoding~\cite{kumar2004mbr}, our \texttt{pooled\_mbr} mode constructs a discrete candidate pool $\mathcal{C}$ for each style triplet from four model-blend presets (the per-source tuned blend, a 7B-only $0.5/0.5$ mirror pair, a balanced 3B/7B $0.25^4$ blend, and a 7B-heavy $0.10/0.10/0.40/0.40$ blend), stop-threshold perturbations $\tau_{\text{stop}} \pm 0.10$, and individual triplet-pooled variants. Each candidate $c \in \mathcal{C}$ is scored by its expected official composite utility against all peer candidates and optional source-filtered TF-IDF retrieval anchors $\mathcal{R}_{\text{src}}$:
+\begin{align}
+U(c) &= \frac{1}{1 + \lambda_{\text{ret}}} \Bigg[ \frac{1}{|\mathcal{C}| - 1} \sum_{c' \in \mathcal{C} \setminus \{c\}} S(c, c') \nonumber \\
+&\qquad\qquad\quad + \frac{\lambda_{\text{ret}}}{|\mathcal{R}_{\text{src}}|} \sum_{r \in \mathcal{R}_{\text{src}}} S(c, r) \Bigg],
+\label{eq:mbr_util}
+\end{align}
+where $S(\cdot, \cdot)$ evaluates~\eqref{eq:score} using fast discrete Fr\'echet distance and $\lambda_{\text{ret}} = \texttt{retrieval\_weight}$. The trajectory $\hat{\mathcal{A}}^* = \arg\max_{c \in \mathcal{C}} U(c)$ is selected.
+
+\subsubsection{Unwrapped Yaw, Deadband, Length Shrink, and Per-Source Cross-Scale Post-Processing}
+To convert a pooled normalized pose sequence into final local commands, we first truncate at the earliest step where $\sigma(\hat{z}_t^{\text{stop}}) \ge \tau_{\text{stop}}$ (enforcing $T \ge 1$) and prepend the origin $(0,0,0)$. We then execute the deterministic \texttt{postprocess\_poses\_to\_actions} pipeline:
+\begin{enumerate}
+\item \emph{Cross-Scale Denormalization:} Planar coordinates are scaled into meters by the embodiment-calibrated factor $s_{\text{src}} \cdot \texttt{step\_mult}$, compensating for systematic stride biases across the five robots.
+\item \emph{Unwrapped Yaw, Deadband, and Yaw-Shrink:} Headings are kept continuous via $\mathrm{unwrap}(\cdot)$. Any alternating micro-oscillation satisfying $|\Delta\psi_t| < \delta_{\text{db}}$ and $\Delta\psi_t \cdot \Delta\psi_{\text{prev}} < 0$ is clamped to $\psi_t = \psi_{t-1}$ to avoid HTF turn penalties, followed by optional multiplicative damping $\psi_t \leftarrow \gamma_{\text{yaw}} \psi_t$ (e.g., $\gamma_{\text{yaw}} = 0.75$ on \texttt{tartan\_drive}).
+\item \emph{Asymmetric Length Shrink:} Planar coordinates are scaled by $\alpha_{\text{shrink}} \in [0.90, 0.98]$ ($\ge 0.96$ on unseen \texttt{tartan\_drive}) to pull trajectories safely away from the $k > 1$ FRF cliff in Table~\ref{tab:frf_asymmetry}.
+\item \emph{Action Conversion and Safety Capping:} Poses are converted to local increments via $R(-\psi_{t-1})$ (either open-loop or via \texttt{closed\_loop\_}\allowbreak\texttt{poses\_to\_actions}, which re-integrates clamped commands at every step to prevent yaw-clipping drift on \texttt{stanford}), clamped to $1.15\times$ the source's empirical range, and strictly capped to server bounds ($\|\Delta\mathbf{p}_t\|_2 \le 2.45$\,m, $|\Delta\psi_t| \le 6.28$\,rad).
+\end{enumerate}
+
+\subsubsection{Out-of-Fold (OOF) Acceptance Gate}
+Per-source hyperparameter search tunes $\theta_{\text{src}} = (\mathbf{w}, \tau_{\text{stop}}, \texttt{step\_mult}, \alpha_{\text{shrink}}, \delta_{\text{db}}, \gamma_{\text{yaw}}, \alpha_{\text{pool}}, \text{mode}, \lambda_{\text{ret}})$ via multi-round coordinate ascent with exact Fr\'echet rescoring of the top-$k$ shortlist. Because validation splits for seen sources contain only $75$ episodes each, aggressive grid search risks severe post-processing overfitting. We therefore guard every configuration update with a grouped $K$-fold out-of-fold (OOF) acceptance gate partitioned strictly at the \emph{style-triplet level} (preventing any cross-style leakage between folds). Let $\text{Score}_{\text{OOF}}(\theta)$ denote the aggregated held-out score across all $K$ folds; a candidate update $\theta_{\text{new}}$ replaces baseline $\theta_{\text{base}}$ if and only if
+\begin{equation}
+\Delta_{\text{OOF}} = \text{Score}_{\text{OOF}}(\theta_{\text{new}}) - \text{Score}_{\text{OOF}}(\theta_{\text{base}}) > 0.
+\label{eq:oof_gate}
+\end{equation}
+Any tuning iteration yielding $\Delta_{\text{OOF}} \le 0$ is automatically rejected---a safeguard that, as demonstrated in Section~\ref{sec:results}, prevented Phase~I2 from degrading generalization despite apparent in-sample gains.

@@ -1,0 +1,1832 @@
+{
+  "tartan_drive": {
+    "split": "val_unseen",
+    "triplets": 100,
+    "rows": 300,
+    "seed": 42,
+    "fold_count": 5,
+    "phase_i_oof_exact": {
+      "score": 60.318081,
+      "sr": 0.43,
+      "ate": 1.835638,
+      "rpe": 0.253056,
+      "frf": 0.699711,
+      "htf": 0.973268
+    },
+    "phase_i2_oof_exact": {
+      "score": 59.850461,
+      "sr": 0.4,
+      "ate": 1.849147,
+      "rpe": 0.24519,
+      "frf": 0.697004,
+      "htf": 0.971955
+    },
+    "oof_score_delta": -0.467619,
+    "accepted": false,
+    "phase_i_full_exact": {
+      "score": 60.318081,
+      "sr": 0.43,
+      "ate": 1.835638,
+      "rpe": 0.253056,
+      "frf": 0.699711,
+      "htf": 0.973268
+    },
+    "phase_i2_full_exact": {
+      "score": 60.318081,
+      "sr": 0.43,
+      "ate": 1.835638,
+      "rpe": 0.253056,
+      "frf": 0.699711,
+      "htf": 0.973268
+    },
+    "phase_i_config": {
+      "weights": [
+        0.3,
+        0.0,
+        0.05,
+        0.05,
+        0.3,
+        0.3
+      ],
+      "stop_threshold": 0.65,
+      "step_mult": 1.0,
+      "shrink_factor": 0.98,
+      "deadband_deg": 0.0,
+      "yaw_shrink": 0.75,
+      "smooth_xy": 0.0,
+      "tangent_blend": 0.0,
+      "pool_alpha": 1.0,
+      "stop_alpha": 1.0,
+      "adaptive_pool": true,
+      "closed_loop": false,
+      "mode": "pooled_mbr",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror",
+        "qwen7b",
+        "qwen7b_mirror"
+      ]
+    },
+    "phase_i2_config": {
+      "weights": [
+        0.3,
+        0.0,
+        0.05,
+        0.05,
+        0.3,
+        0.3
+      ],
+      "stop_threshold": 0.65,
+      "step_mult": 1.0,
+      "shrink_factor": 0.98,
+      "deadband_deg": 0.0,
+      "yaw_shrink": 0.75,
+      "smooth_xy": 0.0,
+      "tangent_blend": 0.0,
+      "pool_alpha": 1.0,
+      "stop_alpha": 1.0,
+      "adaptive_pool": true,
+      "closed_loop": false,
+      "mode": "pooled_mbr",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror",
+        "qwen7b",
+        "qwen7b_mirror"
+      ]
+    },
+    "full_tuning": null,
+    "folds": [
+      {
+        "fold": 0,
+        "validation_triplets": 20,
+        "validation_rows": 60,
+        "baseline_exact": {
+          "score": 57.87976,
+          "sr": 0.3,
+          "ate": 2.413569,
+          "rpe": 0.295305,
+          "frf": 0.683659,
+          "htf": 0.978435
+        },
+        "candidate_exact": {
+          "score": 57.90971,
+          "sr": 0.3,
+          "ate": 2.418643,
+          "rpe": 0.285988,
+          "frf": 0.683005,
+          "htf": 0.974994
+        },
+        "tuned_config": {
+          "weights": [
+            0.3,
+            0.0,
+            0.05,
+            0.05,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.65,
+          "step_mult": 1.0,
+          "shrink_factor": 1.0,
+          "deadband_deg": 2.0,
+          "yaw_shrink": 0.85,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 1.0,
+          "stop_alpha": 1.0,
+          "adaptive_pool": true,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 1,
+        "validation_triplets": 20,
+        "validation_rows": 60,
+        "baseline_exact": {
+          "score": 59.146065,
+          "sr": 0.5,
+          "ate": 1.951052,
+          "rpe": 0.278885,
+          "frf": 0.688854,
+          "htf": 0.964495
+        },
+        "candidate_exact": {
+          "score": 58.852143,
+          "sr": 0.45,
+          "ate": 1.960214,
+          "rpe": 0.268734,
+          "frf": 0.68935,
+          "htf": 0.963874
+        },
+        "tuned_config": {
+          "weights": [
+            0.3,
+            0.0,
+            0.05,
+            0.05,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.65,
+          "step_mult": 1.0,
+          "shrink_factor": 1.0,
+          "deadband_deg": 2.0,
+          "yaw_shrink": 0.75,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.15,
+          "pool_alpha": 1.0,
+          "stop_alpha": 1.0,
+          "adaptive_pool": true,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 2,
+        "validation_triplets": 20,
+        "validation_rows": 60,
+        "baseline_exact": {
+          "score": 63.400215,
+          "sr": 0.45,
+          "ate": 1.666222,
+          "rpe": 0.22475,
+          "frf": 0.730877,
+          "htf": 0.978017
+        },
+        "candidate_exact": {
+          "score": 61.146252,
+          "sr": 0.25,
+          "ate": 1.703504,
+          "rpe": 0.221728,
+          "frf": 0.724696,
+          "htf": 0.977794
+        },
+        "tuned_config": {
+          "weights": [
+            0.3,
+            0.0,
+            0.05,
+            0.05,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.65,
+          "step_mult": 1.0,
+          "shrink_factor": 0.96,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 0.75,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.15,
+          "pool_alpha": 1.0,
+          "stop_alpha": 1.0,
+          "adaptive_pool": true,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 3,
+        "validation_triplets": 20,
+        "validation_rows": 60,
+        "baseline_exact": {
+          "score": 65.86812,
+          "sr": 0.5,
+          "ate": 1.520468,
+          "rpe": 0.240542,
+          "frf": 0.755589,
+          "htf": 0.979401
+        },
+        "candidate_exact": {
+          "score": 65.833557,
+          "sr": 0.55,
+          "ate": 1.522488,
+          "rpe": 0.229866,
+          "frf": 0.75146,
+          "htf": 0.977417
+        },
+        "tuned_config": {
+          "weights": [
+            0.3,
+            0.0,
+            0.05,
+            0.05,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.65,
+          "step_mult": 1.0,
+          "shrink_factor": 1.0,
+          "deadband_deg": 2.0,
+          "yaw_shrink": 0.85,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 1.0,
+          "stop_alpha": 1.0,
+          "adaptive_pool": true,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 4,
+        "validation_triplets": 20,
+        "validation_rows": 60,
+        "baseline_exact": {
+          "score": 55.296245,
+          "sr": 0.4,
+          "ate": 1.626879,
+          "rpe": 0.225799,
+          "frf": 0.639574,
+          "htf": 0.965989
+        },
+        "candidate_exact": {
+          "score": 55.510646,
+          "sr": 0.45,
+          "ate": 1.640888,
+          "rpe": 0.219635,
+          "frf": 0.636511,
+          "htf": 0.965696
+        },
+        "tuned_config": {
+          "weights": [
+            0.3,
+            0.0,
+            0.05,
+            0.05,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.65,
+          "step_mult": 1.0,
+          "shrink_factor": 1.0,
+          "deadband_deg": 1.5,
+          "yaw_shrink": 0.75,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.15,
+          "pool_alpha": 1.0,
+          "stop_alpha": 1.0,
+          "adaptive_pool": true,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      }
+    ]
+  },
+  "recon": {
+    "split": "val_seen",
+    "triplets": 25,
+    "rows": 75,
+    "seed": 42,
+    "fold_count": 5,
+    "phase_i_oof_exact": {
+      "score": 46.029955,
+      "sr": 0.52,
+      "ate": 0.866171,
+      "rpe": 0.133033,
+      "frf": 0.550889,
+      "htf": 0.786267
+    },
+    "phase_i2_oof_exact": {
+      "score": 45.686224,
+      "sr": 0.52,
+      "ate": 0.875055,
+      "rpe": 0.133066,
+      "frf": 0.547122,
+      "htf": 0.786139
+    },
+    "oof_score_delta": -0.34373,
+    "accepted": false,
+    "phase_i_full_exact": {
+      "score": 46.029955,
+      "sr": 0.52,
+      "ate": 0.866171,
+      "rpe": 0.133033,
+      "frf": 0.550889,
+      "htf": 0.786267
+    },
+    "phase_i2_full_exact": {
+      "score": 46.029955,
+      "sr": 0.52,
+      "ate": 0.866171,
+      "rpe": 0.133033,
+      "frf": 0.550889,
+      "htf": 0.786267
+    },
+    "phase_i_config": {
+      "weights": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.4,
+        0.4
+      ],
+      "stop_threshold": 0.5,
+      "step_mult": 0.95,
+      "shrink_factor": 0.95,
+      "deadband_deg": 0.0,
+      "yaw_shrink": 1.0,
+      "smooth_xy": 0.0,
+      "tangent_blend": 0.0,
+      "pool_alpha": 0.85,
+      "stop_alpha": 1.0,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pooled_mbr",
+      "retrieval_weight": 0.15,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror",
+        "qwen7b",
+        "qwen7b_mirror"
+      ]
+    },
+    "phase_i2_config": {
+      "weights": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.4,
+        0.4
+      ],
+      "stop_threshold": 0.5,
+      "step_mult": 0.95,
+      "shrink_factor": 0.95,
+      "deadband_deg": 0.0,
+      "yaw_shrink": 1.0,
+      "smooth_xy": 0.0,
+      "tangent_blend": 0.0,
+      "pool_alpha": 0.85,
+      "stop_alpha": 1.0,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pooled_mbr",
+      "retrieval_weight": 0.15,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror",
+        "qwen7b",
+        "qwen7b_mirror"
+      ]
+    },
+    "full_tuning": null,
+    "folds": [
+      {
+        "fold": 0,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 41.809588,
+          "sr": 0.2,
+          "ate": 1.255678,
+          "rpe": 0.134353,
+          "frf": 0.522006,
+          "htf": 0.734766
+        },
+        "candidate_exact": {
+          "score": 41.41499,
+          "sr": 0.2,
+          "ate": 1.274842,
+          "rpe": 0.134448,
+          "frf": 0.518538,
+          "htf": 0.735099
+        },
+        "tuned_config": {
+          "weights": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.4,
+            0.4
+          ],
+          "stop_threshold": 0.5,
+          "step_mult": 0.95,
+          "shrink_factor": 0.93,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.4,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.85,
+          "stop_alpha": 1.0,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.15,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 1,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 66.816755,
+          "sr": 0.8,
+          "ate": 0.429636,
+          "rpe": 0.095179,
+          "frf": 0.756284,
+          "htf": 0.871599
+        },
+        "candidate_exact": {
+          "score": 65.821816,
+          "sr": 0.8,
+          "ate": 0.398431,
+          "rpe": 0.092803,
+          "frf": 0.74487,
+          "htf": 0.871632
+        },
+        "tuned_config": {
+          "weights": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.4,
+            0.4
+          ],
+          "stop_threshold": 0.5,
+          "step_mult": 0.95,
+          "shrink_factor": 0.98,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.85,
+          "stop_alpha": 1.0,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.15,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 2,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 44.584405,
+          "sr": 0.6,
+          "ate": 0.945637,
+          "rpe": 0.149497,
+          "frf": 0.543803,
+          "htf": 0.81336
+        },
+        "candidate_exact": {
+          "score": 44.451596,
+          "sr": 0.6,
+          "ate": 0.978147,
+          "rpe": 0.151181,
+          "frf": 0.541884,
+          "htf": 0.812695
+        },
+        "tuned_config": {
+          "weights": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.4,
+            0.4
+          ],
+          "stop_threshold": 0.5,
+          "step_mult": 0.95,
+          "shrink_factor": 0.93,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.4,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.85,
+          "stop_alpha": 1.0,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.15,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 3,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 25.113161,
+          "sr": 0.2,
+          "ate": 1.041741,
+          "rpe": 0.164868,
+          "frf": 0.338157,
+          "htf": 0.642575
+        },
+        "candidate_exact": {
+          "score": 25.126136,
+          "sr": 0.2,
+          "ate": 1.040963,
+          "rpe": 0.164272,
+          "frf": 0.338275,
+          "htf": 0.642587
+        },
+        "tuned_config": {
+          "weights": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.4,
+            0.4
+          ],
+          "stop_threshold": 0.5,
+          "step_mult": 0.95,
+          "shrink_factor": 0.95,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.4,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.85,
+          "stop_alpha": 1.0,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.15,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 4,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 51.825864,
+          "sr": 0.8,
+          "ate": 0.658163,
+          "rpe": 0.12127,
+          "frf": 0.594194,
+          "htf": 0.869037
+        },
+        "candidate_exact": {
+          "score": 51.616583,
+          "sr": 0.8,
+          "ate": 0.682894,
+          "rpe": 0.122626,
+          "frf": 0.592041,
+          "htf": 0.86868
+        },
+        "tuned_config": {
+          "weights": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.4,
+            0.4
+          ],
+          "stop_threshold": 0.5,
+          "step_mult": 0.95,
+          "shrink_factor": 0.93,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.4,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.85,
+          "stop_alpha": 1.0,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.15,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      }
+    ]
+  },
+  "sacson": {
+    "split": "val_seen",
+    "triplets": 25,
+    "rows": 75,
+    "seed": 42,
+    "fold_count": 5,
+    "phase_i_oof_exact": {
+      "score": 38.729586,
+      "sr": 0.426667,
+      "ate": 1.153339,
+      "rpe": 0.162173,
+      "frf": 0.492075,
+      "htf": 0.702306
+    },
+    "phase_i2_oof_exact": {
+      "score": 37.506313,
+      "sr": 0.426667,
+      "ate": 1.187405,
+      "rpe": 0.162292,
+      "frf": 0.477072,
+      "htf": 0.701625
+    },
+    "oof_score_delta": -1.223273,
+    "accepted": false,
+    "phase_i_full_exact": {
+      "score": 38.729586,
+      "sr": 0.426667,
+      "ate": 1.153339,
+      "rpe": 0.162173,
+      "frf": 0.492075,
+      "htf": 0.702306
+    },
+    "phase_i2_full_exact": {
+      "score": 38.729586,
+      "sr": 0.426667,
+      "ate": 1.153339,
+      "rpe": 0.162173,
+      "frf": 0.492075,
+      "htf": 0.702306
+    },
+    "phase_i_config": {
+      "weights": [
+        0.0,
+        0.0,
+        0.2,
+        0.2,
+        0.3,
+        0.3
+      ],
+      "stop_threshold": 0.5,
+      "step_mult": 0.95,
+      "shrink_factor": 0.95,
+      "deadband_deg": 0.0,
+      "yaw_shrink": 1.0,
+      "smooth_xy": 0.0,
+      "tangent_blend": 0.0,
+      "pool_alpha": 1.0,
+      "stop_alpha": 0.5,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror",
+        "qwen7b",
+        "qwen7b_mirror"
+      ]
+    },
+    "phase_i2_config": {
+      "weights": [
+        0.0,
+        0.0,
+        0.2,
+        0.2,
+        0.3,
+        0.3
+      ],
+      "stop_threshold": 0.5,
+      "step_mult": 0.95,
+      "shrink_factor": 0.95,
+      "deadband_deg": 0.0,
+      "yaw_shrink": 1.0,
+      "smooth_xy": 0.0,
+      "tangent_blend": 0.0,
+      "pool_alpha": 1.0,
+      "stop_alpha": 0.5,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror",
+        "qwen7b",
+        "qwen7b_mirror"
+      ]
+    },
+    "full_tuning": null,
+    "folds": [
+      {
+        "fold": 0,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 32.16287,
+          "sr": 0.533333,
+          "ate": 1.241258,
+          "rpe": 0.179365,
+          "frf": 0.421161,
+          "htf": 0.73378
+        },
+        "candidate_exact": {
+          "score": 32.096602,
+          "sr": 0.533333,
+          "ate": 1.236424,
+          "rpe": 0.177828,
+          "frf": 0.420692,
+          "htf": 0.733572
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.5,
+          "step_mult": 0.95,
+          "shrink_factor": 0.96,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 1.0,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pool",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 1,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 40.369046,
+          "sr": 0.2,
+          "ate": 1.366052,
+          "rpe": 0.161306,
+          "frf": 0.551324,
+          "htf": 0.68116
+        },
+        "candidate_exact": {
+          "score": 36.661547,
+          "sr": 0.2,
+          "ate": 1.534427,
+          "rpe": 0.166637,
+          "frf": 0.503863,
+          "htf": 0.679642
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.5,
+          "step_mult": 0.95,
+          "shrink_factor": 0.86,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 1.0,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pool",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 2,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 46.534536,
+          "sr": 0.6,
+          "ate": 0.850311,
+          "rpe": 0.176725,
+          "frf": 0.51174,
+          "htf": 0.728494
+        },
+        "candidate_exact": {
+          "score": 46.192684,
+          "sr": 0.6,
+          "ate": 0.831779,
+          "rpe": 0.175026,
+          "frf": 0.506493,
+          "htf": 0.724546
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.5,
+          "step_mult": 0.95,
+          "shrink_factor": 0.98,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 1.0,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pool",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 3,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 36.122726,
+          "sr": 0.2,
+          "ate": 1.227371,
+          "rpe": 0.148996,
+          "frf": 0.503589,
+          "htf": 0.673614
+        },
+        "candidate_exact": {
+          "score": 36.035814,
+          "sr": 0.2,
+          "ate": 1.251868,
+          "rpe": 0.149076,
+          "frf": 0.50201,
+          "htf": 0.675208
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.5,
+          "step_mult": 0.95,
+          "shrink_factor": 0.93,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 1.0,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pool",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 4,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 38.458752,
+          "sr": 0.6,
+          "ate": 1.081707,
+          "rpe": 0.144472,
+          "frf": 0.472562,
+          "htf": 0.694484
+        },
+        "candidate_exact": {
+          "score": 36.54492,
+          "sr": 0.6,
+          "ate": 1.082526,
+          "rpe": 0.142893,
+          "frf": 0.452299,
+          "htf": 0.695156
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.5,
+          "step_mult": 0.95,
+          "shrink_factor": 1.0,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 1.0,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pool",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      }
+    ]
+  },
+  "scand": {
+    "split": "val_seen",
+    "triplets": 25,
+    "rows": 75,
+    "seed": 42,
+    "fold_count": 5,
+    "phase_i_oof_exact": {
+      "score": 52.584369,
+      "sr": 0.48,
+      "ate": 1.084196,
+      "rpe": 0.158555,
+      "frf": 0.592036,
+      "htf": 0.964747
+    },
+    "phase_i2_oof_exact": {
+      "score": 50.740734,
+      "sr": 0.44,
+      "ate": 1.12909,
+      "rpe": 0.160309,
+      "frf": 0.574752,
+      "htf": 0.964722
+    },
+    "oof_score_delta": -1.843635,
+    "accepted": false,
+    "phase_i_full_exact": {
+      "score": 52.584369,
+      "sr": 0.48,
+      "ate": 1.084196,
+      "rpe": 0.158555,
+      "frf": 0.592036,
+      "htf": 0.964747
+    },
+    "phase_i2_full_exact": {
+      "score": 52.584369,
+      "sr": 0.48,
+      "ate": 1.084196,
+      "rpe": 0.158555,
+      "frf": 0.592036,
+      "htf": 0.964747
+    },
+    "phase_i_config": {
+      "weights": [
+        0.0,
+        0.0,
+        0.05,
+        0.05,
+        0.45,
+        0.45
+      ],
+      "stop_threshold": 0.45,
+      "step_mult": 0.95,
+      "shrink_factor": 0.98,
+      "deadband_deg": 0.0,
+      "yaw_shrink": 1.0,
+      "smooth_xy": 0.0,
+      "tangent_blend": 0.0,
+      "pool_alpha": 0.5,
+      "stop_alpha": 0.5,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pooled_mbr",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror",
+        "qwen7b",
+        "qwen7b_mirror"
+      ]
+    },
+    "phase_i2_config": {
+      "weights": [
+        0.0,
+        0.0,
+        0.05,
+        0.05,
+        0.45,
+        0.45
+      ],
+      "stop_threshold": 0.45,
+      "step_mult": 0.95,
+      "shrink_factor": 0.98,
+      "deadband_deg": 0.0,
+      "yaw_shrink": 1.0,
+      "smooth_xy": 0.0,
+      "tangent_blend": 0.0,
+      "pool_alpha": 0.5,
+      "stop_alpha": 0.5,
+      "adaptive_pool": false,
+      "closed_loop": false,
+      "mode": "pooled_mbr",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror",
+        "qwen7b",
+        "qwen7b_mirror"
+      ]
+    },
+    "full_tuning": null,
+    "folds": [
+      {
+        "fold": 0,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 72.139469,
+          "sr": 0.6,
+          "ate": 0.903563,
+          "rpe": 0.127033,
+          "frf": 0.7913,
+          "htf": 0.974958
+        },
+        "candidate_exact": {
+          "score": 65.90536,
+          "sr": 0.6,
+          "ate": 1.119954,
+          "rpe": 0.140985,
+          "frf": 0.729912,
+          "htf": 0.974964
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.05,
+            0.05,
+            0.45,
+            0.45
+          ],
+          "stop_threshold": 0.45,
+          "step_mult": 0.95,
+          "shrink_factor": 0.9,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.5,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 1,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 43.967143,
+          "sr": 0.2,
+          "ate": 1.505592,
+          "rpe": 0.199847,
+          "frf": 0.53384,
+          "htf": 0.948147
+        },
+        "candidate_exact": {
+          "score": 43.917377,
+          "sr": 0.2,
+          "ate": 1.508786,
+          "rpe": 0.198629,
+          "frf": 0.533188,
+          "htf": 0.948122
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.05,
+            0.05,
+            0.45,
+            0.45
+          ],
+          "stop_threshold": 0.45,
+          "step_mult": 0.95,
+          "shrink_factor": 0.98,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.5,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 2,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 48.644483,
+          "sr": 0.6,
+          "ate": 1.085417,
+          "rpe": 0.153586,
+          "frf": 0.527881,
+          "htf": 0.983645
+        },
+        "candidate_exact": {
+          "score": 48.3224,
+          "sr": 0.6,
+          "ate": 1.123711,
+          "rpe": 0.153663,
+          "frf": 0.525436,
+          "htf": 0.983677
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.05,
+            0.05,
+            0.45,
+            0.45
+          ],
+          "stop_threshold": 0.45,
+          "step_mult": 0.95,
+          "shrink_factor": 0.96,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.5,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 3,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 53.596145,
+          "sr": 0.6,
+          "ate": 0.94174,
+          "rpe": 0.151864,
+          "frf": 0.599813,
+          "htf": 0.941179
+        },
+        "candidate_exact": {
+          "score": 50.983925,
+          "sr": 0.4,
+          "ate": 0.90833,
+          "rpe": 0.147824,
+          "frf": 0.577879,
+          "htf": 0.941042
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.05,
+            0.05,
+            0.45,
+            0.45
+          ],
+          "stop_threshold": 0.45,
+          "step_mult": 0.95,
+          "shrink_factor": 1.0,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.2,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.5,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 4,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 44.574605,
+          "sr": 0.4,
+          "ate": 0.984667,
+          "rpe": 0.160444,
+          "frf": 0.507347,
+          "htf": 0.975808
+        },
+        "candidate_exact": {
+          "score": 44.574605,
+          "sr": 0.4,
+          "ate": 0.984667,
+          "rpe": 0.160444,
+          "frf": 0.507347,
+          "htf": 0.975808
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.05,
+            0.05,
+            0.45,
+            0.45
+          ],
+          "stop_threshold": 0.45,
+          "step_mult": 0.95,
+          "shrink_factor": 0.98,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.0,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.5,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": false,
+          "mode": "pooled_mbr",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      }
+    ]
+  },
+  "stanford": {
+    "split": "val_seen",
+    "triplets": 25,
+    "rows": 75,
+    "seed": 42,
+    "fold_count": 5,
+    "phase_i_oof_exact": {
+      "score": 39.532011,
+      "sr": 0.8,
+      "ate": 0.603709,
+      "rpe": 0.087906,
+      "frf": 0.467841,
+      "htf": 0.722121
+    },
+    "phase_i2_oof_exact": {
+      "score": 38.801666,
+      "sr": 0.8,
+      "ate": 0.596586,
+      "rpe": 0.087557,
+      "frf": 0.460118,
+      "htf": 0.72327
+    },
+    "oof_score_delta": -0.730345,
+    "accepted": false,
+    "phase_i_full_exact": {
+      "score": 39.532011,
+      "sr": 0.8,
+      "ate": 0.603709,
+      "rpe": 0.087906,
+      "frf": 0.467841,
+      "htf": 0.722121
+    },
+    "phase_i2_full_exact": {
+      "score": 39.532011,
+      "sr": 0.8,
+      "ate": 0.603709,
+      "rpe": 0.087906,
+      "frf": 0.467841,
+      "htf": 0.722121
+    },
+    "phase_i_config": {
+      "weights": [
+        0.0,
+        0.0,
+        0.2,
+        0.2,
+        0.3,
+        0.3
+      ],
+      "stop_threshold": 0.35,
+      "step_mult": 0.95,
+      "shrink_factor": 0.9,
+      "deadband_deg": 0.0,
+      "yaw_shrink": 1.0,
+      "smooth_xy": 0.0,
+      "tangent_blend": 0.0,
+      "pool_alpha": 0.7,
+      "stop_alpha": 0.5,
+      "adaptive_pool": false,
+      "closed_loop": true,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror",
+        "qwen7b",
+        "qwen7b_mirror"
+      ]
+    },
+    "phase_i2_config": {
+      "weights": [
+        0.0,
+        0.0,
+        0.2,
+        0.2,
+        0.3,
+        0.3
+      ],
+      "stop_threshold": 0.35,
+      "step_mult": 0.95,
+      "shrink_factor": 0.9,
+      "deadband_deg": 0.0,
+      "yaw_shrink": 1.0,
+      "smooth_xy": 0.0,
+      "tangent_blend": 0.0,
+      "pool_alpha": 0.7,
+      "stop_alpha": 0.5,
+      "adaptive_pool": false,
+      "closed_loop": true,
+      "mode": "pool",
+      "retrieval_weight": 0.0,
+      "model_names": [
+        "merged24k",
+        "e2e",
+        "v2_392",
+        "v2_392_mirror",
+        "qwen7b",
+        "qwen7b_mirror"
+      ]
+    },
+    "full_tuning": null,
+    "folds": [
+      {
+        "fold": 0,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 42.188922,
+          "sr": 0.8,
+          "ate": 0.531962,
+          "rpe": 0.087525,
+          "frf": 0.506703,
+          "htf": 0.734111
+        },
+        "candidate_exact": {
+          "score": 42.191267,
+          "sr": 0.8,
+          "ate": 0.531757,
+          "rpe": 0.08725,
+          "frf": 0.506703,
+          "htf": 0.734134
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.35,
+          "step_mult": 0.95,
+          "shrink_factor": 0.9,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.7,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": true,
+          "mode": "pool",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 1,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 41.928943,
+          "sr": 0.8,
+          "ate": 0.586936,
+          "rpe": 0.091693,
+          "frf": 0.487406,
+          "htf": 0.797342
+        },
+        "candidate_exact": {
+          "score": 41.930051,
+          "sr": 0.8,
+          "ate": 0.58693,
+          "rpe": 0.091371,
+          "frf": 0.487406,
+          "htf": 0.797325
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.35,
+          "step_mult": 0.95,
+          "shrink_factor": 0.9,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.7,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": true,
+          "mode": "pool",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 2,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 22.606195,
+          "sr": 0.6,
+          "ate": 0.793544,
+          "rpe": 0.101372,
+          "frf": 0.270017,
+          "htf": 0.556581
+        },
+        "candidate_exact": {
+          "score": 22.58909,
+          "sr": 0.6,
+          "ate": 0.793372,
+          "rpe": 0.101099,
+          "frf": 0.269632,
+          "htf": 0.556592
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.35,
+          "step_mult": 0.95,
+          "shrink_factor": 0.9,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.7,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": true,
+          "mode": "pool",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 3,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 44.485271,
+          "sr": 0.8,
+          "ate": 0.752637,
+          "rpe": 0.09703,
+          "frf": 0.551083,
+          "htf": 0.678804
+        },
+        "candidate_exact": {
+          "score": 44.485451,
+          "sr": 0.8,
+          "ate": 0.752752,
+          "rpe": 0.096664,
+          "frf": 0.551083,
+          "htf": 0.678739
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.35,
+          "step_mult": 0.95,
+          "shrink_factor": 0.9,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.6,
+          "tangent_blend": 0.0,
+          "pool_alpha": 0.7,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": true,
+          "mode": "pool",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      },
+      {
+        "fold": 4,
+        "validation_triplets": 5,
+        "validation_rows": 15,
+        "baseline_exact": {
+          "score": 46.450721,
+          "sr": 1.0,
+          "ate": 0.353467,
+          "rpe": 0.061912,
+          "frf": 0.523995,
+          "htf": 0.843768
+        },
+        "candidate_exact": {
+          "score": 42.812472,
+          "sr": 1.0,
+          "ate": 0.318121,
+          "rpe": 0.061401,
+          "frf": 0.485765,
+          "htf": 0.849563
+        },
+        "tuned_config": {
+          "weights": [
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.3,
+            0.3
+          ],
+          "stop_threshold": 0.35,
+          "step_mult": 0.95,
+          "shrink_factor": 0.98,
+          "deadband_deg": 0.0,
+          "yaw_shrink": 1.0,
+          "smooth_xy": 0.0,
+          "tangent_blend": 0.75,
+          "pool_alpha": 0.7,
+          "stop_alpha": 0.5,
+          "adaptive_pool": false,
+          "closed_loop": true,
+          "mode": "pool",
+          "retrieval_weight": 0.0,
+          "model_names": [
+            "merged24k",
+            "e2e",
+            "v2_392",
+            "v2_392_mirror",
+            "qwen7b",
+            "qwen7b_mirror"
+          ]
+        }
+      }
+    ]
+  }
+}

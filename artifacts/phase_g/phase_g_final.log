@@ -1,0 +1,80 @@
+[2026-11-19T14:03:21Z] STEP check_inputs
+[2026-11-19T14:03:21Z] STEP generate_test_phase_g_per_source_optimal
+{
+  "episodes": 15303,
+  "zip": "/content/drive/MyDrive/RoboWorld/submissions/phase_g/test_phase_g_per_source_optimal.zip",
+  "summary": {
+    "split": "test",
+    "episodes": 15303,
+    "json": "/content/drive/MyDrive/RoboWorld/submissions/phase_g/test_phase_g_per_source_optimal.json",
+    "zip": "/content/drive/MyDrive/RoboWorld/submissions/phase_g/test_phase_g_per_source_optimal.zip"
+  }
+}
+[2026-11-19T14:05:25Z] STEP repair_test_phase_g_per_source_optimal
+{
+  "episodes": 15303,
+  "total_steps": 240671,
+  "fixed_steps": 0,
+  "fixed_episodes": 0,
+  "max_hypot": 2.45,
+  "max_yaw": 6.28,
+  "worst_hypot_before": 0.9307,
+  "worst_hypot_after": 0.9307,
+  "worst_yaw_before": 0.3422,
+  "worst_yaw_after": 0.3422
+}
+[2026-11-19T14:05:28Z] STEP generate_test_phase_g_consensus_tta
+{
+  "episodes": 15303,
+  "zip": "/content/drive/MyDrive/RoboWorld/submissions/phase_g/test_phase_g_consensus_tta.zip",
+  "summary": {
+    "split": "test",
+    "episodes": 15303,
+    "json": "/content/drive/MyDrive/RoboWorld/submissions/phase_g/test_phase_g_consensus_tta.json",
+    "zip": "/content/drive/MyDrive/RoboWorld/submissions/phase_g/test_phase_g_consensus_tta.zip"
+  }
+}
+[2026-11-19T14:06:02Z] STEP repair_test_phase_g_consensus_tta
+{
+  "episodes": 15303,
+  "total_steps": 240943,
+  "fixed_steps": 0,
+  "fixed_episodes": 0,
+  "max_hypot": 2.45,
+  "max_yaw": 6.28,
+  "worst_hypot_before": 0.9307,
+  "worst_hypot_after": 0.9307,
+  "worst_yaw_before": 0.3422,
+  "worst_yaw_after": 0.3422
+}
+[2026-11-19T14:06:05Z] STEP generate_test_phase_g_seen_mbr
+{
+  "episodes": 15303,
+  "zip": "/content/drive/MyDrive/RoboWorld/submissions/phase_g/test_phase_g_seen_mbr.zip",
+  "summary": {
+    "split": "test",
+    "episodes": 15303,
+    "json": "/content/drive/MyDrive/RoboWorld/submissions/phase_g/test_phase_g_seen_mbr.json",
+    "zip": "/content/drive/MyDrive/RoboWorld/submissions/phase_g/test_phase_g_seen_mbr.zip"
+  }
+}
+[2026-11-19T14:11:34Z] STEP repair_test_phase_g_seen_mbr
+{
+  "episodes": 15303,
+  "total_steps": 240447,
+  "fixed_steps": 0,
+  "fixed_episodes": 0,
+  "max_hypot": 2.45,
+  "max_yaw": 6.28,
+  "worst_hypot_before": 0.9307,
+  "worst_hypot_after": 0.9307,
+  "worst_yaw_before": 0.3358,
+  "worst_yaw_after": 0.3358
+}
+[2026-11-19T14:11:37Z] STEP validate
+{"zip": "/content/drive/MyDrive/RoboWorld/submissions/test_phase_g_per_source_optimal_fixed.zip", "episodes": 15303}
+{"zip": "/content/drive/MyDrive/RoboWorld/submissions/test_phase_g_consensus_tta_fixed.zip", "episodes": 15303}
+{"zip": "/content/drive/MyDrive/RoboWorld/submissions/test_phase_g_seen_mbr_fixed.zip", "episodes": 15303}
+[2026-11-19T14:11:39Z] STEP sync
+[2026-11-19T14:11:39Z] STEP done
+DONE

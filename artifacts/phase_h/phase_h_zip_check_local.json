@@ -1,0 +1,20 @@
+[
+  {
+    "zip": "artifacts\\phase_h\\zips\\test_phase_h_cross_scale_fixed.zip",
+    "episodes": 15303,
+    "total_steps": 243977,
+    "fixed_steps": 0,
+    "max_hypot": 0.756093,
+    "max_abs_yaw": 0.273596,
+    "ok": true
+  },
+  {
+    "zip": "artifacts\\phase_h\\zips\\test_phase_h_7b_tta_support_fixed.zip",
+    "episodes": 15303,
+    "total_steps": 243556,
+    "fixed_steps": 0,
+    "max_hypot": 0.570203,
+    "max_abs_yaw": 0.265427,
+    "ok": true
+  }
+]

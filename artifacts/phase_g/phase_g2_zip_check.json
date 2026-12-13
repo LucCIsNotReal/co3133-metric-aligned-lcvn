@@ -1,0 +1,35 @@
+{
+  "verified_at_utc": "2026-11-19T14:13:00Z",
+  "sha256_different": true,
+  "zips": [
+    {
+      "name": "test_phase_g_consensus_tta_fixed.zip",
+      "sha256": "8f428682fa555d172d36f692be07ac5d6c16f1b3b29df7a4f9589bcea4ad0e87",
+      "episodes": 15303,
+      "first_episode_id": "LCVN_test_00001",
+      "first_actions_0": [
+        0.40389966012112355,
+        -0.0036888165942890717,
+        -0.004967318067606068
+      ],
+      "first_actions_0_norm": 0.4039470473497859
+    },
+    {
+      "name": "test_phase_g_seen_mbr_fixed.zip",
+      "sha256": "13cbcbd117f9f2f6924f3489318d93ad2a437d26a8c729e121c3cb0c8f81552a",
+      "episodes": 15303,
+      "first_episode_id": "LCVN_test_00001",
+      "first_actions_0": [
+        0.40389966012112355,
+        -0.0036888165942890717,
+        -0.004967318067606068
+      ],
+      "first_actions_0_norm": 0.4039470473497859
+    }
+  ],
+  "mirror_cache_actions0_zeros": {
+    "val_seen": 0,
+    "val_unseen": 0,
+    "test_with_source": 0
+  }
+}

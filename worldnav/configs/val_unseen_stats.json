@@ -1,0 +1,21 @@
+{
+  "split": "val_unseen",
+  "tar": "worldnav/data/raw/val_unseen.tar",
+  "record_count": 4500,
+  "sources": {
+    "tartan_drive": {
+      "count": 4500,
+      "median_step_length": 0.5226502177188944,
+      "median_route_length": 9.326018915762331,
+      "median_T": 20.0,
+      "p95_T": 23.0
+    }
+  },
+  "overall": {
+    "count": 4500,
+    "median_step_length": 0.5226502177188944,
+    "median_route_length": 9.326018915762331,
+    "median_T": 20.0,
+    "p95_T": 23.0
+  }
+}

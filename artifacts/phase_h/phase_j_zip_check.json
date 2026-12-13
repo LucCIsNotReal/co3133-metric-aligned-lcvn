@@ -1,0 +1,11 @@
+[
+  {
+    "zip": "artifacts\\phase_h\\zips\\test_phase_j_8model_fixed.zip",
+    "episodes": 15303,
+    "total_steps": 250394,
+    "fixed_steps": 0,
+    "max_hypot": 0.854809,
+    "max_abs_yaw": 0.273251,
+    "ok": true
+  }
+]

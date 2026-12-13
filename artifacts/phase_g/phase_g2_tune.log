@@ -1,0 +1,6 @@
+{"source": "tartan_drive", "baseline": 56.228, "after_weights": 56.271, "after_params": 60.198, "best": 60.198, "mode": "pool"}
+{"source": "recon", "baseline": 42.248, "after_weights": 43.395, "after_params": 46.523, "best": 46.706, "mode": "pooled_mbr"}
+{"source": "sacson", "baseline": 38.648, "after_weights": 39.001, "after_params": 40.069, "best": 40.069, "mode": "pool"}
+{"source": "scand", "baseline": 46.809, "after_weights": 48.07, "after_params": 50.364, "best": 50.364, "mode": "pool"}
+{"source": "stanford", "baseline": 37.56, "after_weights": 37.56, "after_params": 39.766, "best": 39.766, "mode": "pool"}
+{"config": "worldnav/configs/postprocess_phase_g.json"}

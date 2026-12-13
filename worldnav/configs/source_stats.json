@@ -1,0 +1,163 @@
+{
+  "split": "val_seen",
+  "tar": "worldnav/data/raw/val_seen.tar",
+  "record_count": 10806,
+  "sources": {
+    "recon": {
+      "count": 3240,
+      "median_step_length": 0.2573573275591734,
+      "median_route_length": 3.9366149572292355,
+      "median_T": 17.0,
+      "p95_T": 30.0
+    },
+    "sacson": {
+      "count": 2850,
+      "median_step_length": 0.24825311886046497,
+      "median_route_length": 3.5879122815080935,
+      "median_T": 16.0,
+      "p95_T": 29.0
+    },
+    "scand": {
+      "count": 1743,
+      "median_step_length": 0.3547816252205308,
+      "median_route_length": 5.945626485327082,
+      "median_T": 17.0,
+      "p95_T": 30.0
+    },
+    "stanford": {
+      "count": 2973,
+      "median_step_length": 0.14721858347255964,
+      "median_route_length": 2.0347919683848423,
+      "median_T": 17.0,
+      "p95_T": 30.0
+    }
+  },
+  "overall": {
+    "count": 10806,
+    "median_step_length": 0.23552070475329057,
+    "median_route_length": 3.4175273409306524,
+    "median_T": 17.0,
+    "p95_T": 30.0
+  },
+  "samples": [
+    {
+      "relative_dir": "val_seen/Dec-06-2022-bww8_00000000_0_16_0_0",
+      "structure": {
+        "keys": [
+          "delta",
+          "instruction",
+          "position",
+          "yaw"
+        ],
+        "instruction": {
+          "type": "str",
+          "preview": "Walk straight down the hallway and stop near the end."
+        },
+        "position": {
+          "type": "ndarray",
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "yaw": {
+          "type": "ndarray",
+          "shape": [
+            10
+          ],
+          "dtype": "float64"
+        },
+        "delta": {
+          "type": "ndarray",
+          "shape": [
+            9,
+            3
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "relative_dir": "val_seen/Dec-06-2022-bww8_00000000_0_16_0_1",
+      "structure": {
+        "keys": [
+          "delta",
+          "instruction",
+          "position",
+          "yaw"
+        ],
+        "instruction": {
+          "type": "str",
+          "preview": "Proceed straight along the wide, carpeted corridor with large glass windows on the right and a white wall on the left. Continue forward past a yellow bin on the left side until you reach the end of th"
+        },
+        "position": {
+          "type": "ndarray",
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "yaw": {
+          "type": "ndarray",
+          "shape": [
+            10
+          ],
+          "dtype": "float64"
+        },
+        "delta": {
+          "type": "ndarray",
+          "shape": [
+            9,
+            3
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    {
+      "relative_dir": "val_seen/Dec-06-2022-bww8_00000000_0_16_0_2",
+      "structure": {
+        "keys": [
+          "delta",
+          "instruction",
+          "position",
+          "yaw"
+        ],
+        "instruction": {
+          "type": "str",
+          "preview": "Walk straight down the hallway, passing a yellow bin on the left. Continue forward until you reach the end of the corridor near the glass windows, then stop."
+        },
+        "position": {
+          "type": "ndarray",
+          "shape": [
+            10,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "yaw": {
+          "type": "ndarray",
+          "shape": [
+            10
+          ],
+          "dtype": "float64"
+        },
+        "delta": {
+          "type": "ndarray",
+          "shape": [
+            9,
+            3
+          ],
+          "dtype": "float64"
+        }
+      }
+    }
+  ],
+  "duplicate_0jpg": {
+    "hashed_images": 0,
+    "duplicate_hash_count": 0,
+    "examples": []
+  }
+}

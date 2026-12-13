@@ -1,0 +1,25 @@
+% ==============================================================================
+% SECTION VI: LIMITATIONS AND FUTURE WORK
+% ==============================================================================
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+\subsection{Current Limitations}
+While our metric-aligned framework achieves strong unseen outdoor generalization and consistent cross-embodiment gains, four concrete limitations emerge directly from the quantitative analysis in Section~\ref{sec:results}:
+
+\textbf{Open-loop cumulative drift:} On unseen \texttt{tartan\_drive}, per-step RPE drops monotonically by $17.3\%$ ($0.3059 \to 0.2531$) and SR nearly doubles ($24.0\% \to 43.0\%$), yet endpoint ATE remains plateaued near $1.84\text{\,m}$. Without intermediate visual feedback, small early heading perturbations integrate over long horizons into irreversible global position drift that static post-processing cannot eliminate.
+
+\textbf{Single-frame indoor occlusion ceiling:} Across all four evaluated phases, indoor domains with sharp blind turns exhibit an invariant heading fidelity ceiling (\texttt{sacson} $\text{HTF} \approx 0.702$, $\pm 2.82\text{\,rad/step}$; \texttt{stanford} $\text{HTF} \approx 0.722$, lowest $\text{FRF}=0.4678$ despite $80.0\%$ SR). When the target corridor lies occluded behind a corner not visible in $I_0$, single-frame open-loop inference hits an inherent information bottleneck.
+
+\textbf{Inference latency and ensemble memory footprint:} Combining six VLM checkpoints---including 7B backbones and mirrored TTA passes---together with pairwise MBR scoring requires cloud-class GPUs (A100/L4) and is not yet suitable for real-time onboard deployment ($1\text{--}2\text{\,Hz}$) on resource-constrained mobile or humanoid robots.
+
+\textbf{Non-monotonic backbone scaling on seen indoor domains:} Increasing ensemble weight on the 7B FRF head improves unseen outdoor \texttt{tartan\_drive} and \texttt{scand}, but tuned 3B ensembles (Phase~G Tuned) remain marginally stronger on \texttt{recon} ($46.71$ vs.\ $46.03$), \texttt{sacson} ($40.07$ vs.\ $38.73$), and \texttt{stanford} ($39.77$ vs.\ $39.53$). Scaling backbone parameter count alone therefore does not uniformly dominate calibrated smaller ensembles across every embodiment.
+
+\subsection{Future Directions}
+To address these limitations and extend this work beyond the current Phases~A--J baseline, we identify three prioritized directions:
+
+\textbf{Generative trajectory refinement and multimodal adaptation (Phase~K):} Rather than relying solely on deterministic mean-field regression, we plan to train our zero-initialized 1D convolutional \texttt{ResidualFlowRefiner} via Flow Matching~\cite{lipman2023flow} alongside auxiliary world-state and route-length prediction heads and vision-tower LoRA (\texttt{inject\_vision\_lora}) on the final four ViT blocks to capture multimodal turn distributions in occluded corridors.
+
+\textbf{Hybrid global--local closed-loop deployment on humanoid robots:} Coupling our open-loop metric-aligned planner (providing global route priors from $(I_0, L)$) with a closed-loop multi-frame VLA/RL local controller (such as NaVILA~\cite{cheng2024navila} and high-frequency $50\text{\,Hz}$ bipedal locomotion policies) directly resolves both long-horizon ATE drift and dynamic obstacle avoidance on compact humanoid platforms.
+
+\textbf{Model compression for real-time edge execution:} Distilling the six-model MBR ensemble into a single compact student head and applying real weight-only quantization (\texttt{W4A16}/AWQ) will bridge the gap between cloud benchmark accuracy and onboard robot inference latency.

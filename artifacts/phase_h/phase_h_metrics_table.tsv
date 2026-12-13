@@ -1,0 +1,11 @@
+source	split	sr	ate	rpe	frf	htf	score
+cross_scale:recon	val_seen	0.52	0.8554	0.1326	0.5507	0.7859	46.013
+cross_scale:sacson	val_seen	0.44	1.1339	0.1658	0.4902	0.7013	38.6484
+cross_scale:scand	val_seen	0.48	1.1064	0.1599	0.5914	0.9652	52.4841
+cross_scale:stanford	val_seen	0.8	0.5975	0.0926	0.4653	0.7214	39.1767
+cross_scale:tartan_drive	val_unseen	0.4	1.8377	0.2551	0.7038	0.9694	60.3131
+7b_tta_support:recon	val_seen	0.52	0.8425	0.1321	0.5502	0.7866	45.9314
+7b_tta_support:sacson	val_seen	0.4133	1.1235	0.1633	0.4772	0.6974	37.3216
+7b_tta_support:scand	val_seen	0.48	1.1197	0.1606	0.5901	0.9649	52.333
+7b_tta_support:stanford	val_seen	0.8	0.5951	0.0922	0.4595	0.7212	38.6333
+7b_tta_support:tartan_drive	val_unseen	0.3867	1.8599	0.2593	0.703	0.9564	59.7761
