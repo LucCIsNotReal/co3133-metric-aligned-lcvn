@@ -1,0 +1,39 @@
+================================================================================
+CO3133 - Deep Learning and Applications | Project Submission Links
+================================================================================
+
+Project Title:
+  Metric-Aligned Open-Loop Visual Navigation: Parallel Trajectory Regression,
+  Cross-Scale Adaptation, and Out-of-Fold Gated Ensembling for Multi-Embodiment Robots
+
+Authors (HCMUT - VNU-HCM):
+  1. Nguyen Tran Trung Kien (Primary Author)
+     - Student ID: 2411759
+     - Email:      kien.nguyen36503@hcmut.edu.vn
+     - Role:       Methodology, implementation, training, evaluation, manuscript writing
+
+  2. Truong Luc Gia Bao (Co-Author)
+     - Student ID: 2310270
+     - Email:      bao.truongluc2005@hcmut.edu.vn
+     - Role:       Manuscript review and feedback
+
+--------------------------------------------------------------------------------
+SUBMISSION LINKS
+--------------------------------------------------------------------------------
+1. Original Codebase & LaTeX Source (GitHub):
+   https://github.com/kien17/co3133-metric-aligned-lcvn
+
+2. Trained Model Checkpoints & Artifacts (Google Drive):
+   https://drive.google.com/drive/folders/1aTnKFCYojGQcy8qwkhVB-lOFlPhn-lJl?usp=drive_link
+
+3. Dataset (HuggingFace - fly1113/LCVN):
+   https://huggingface.co/datasets/fly1113/LCVN
+
+--------------------------------------------------------------------------------
+QUICK VERIFICATION NOTES
+--------------------------------------------------------------------------------
+- English Report (Springer LNCS, 28 pages): paper/paper.pdf (also submitted directly)
+- Setup, data-access, reproduction commands (Phases A-J), and attribution of
+  reused vs. original components: see README.md at the repository root.
+- Run CPU regression tests: python -m pytest worldnav/tests -q
+================================================================================
