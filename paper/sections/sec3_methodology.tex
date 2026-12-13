@@ -275,6 +275,9 @@ Each query representation $\tilde{\mathbf{h}}_t \in \mathbb{R}^{H}$ is then proj
 \end{align}
 Stacking across all $Q = 32$ queries produces a tensor $\hat{\mathbf{Y}} \in \mathbb{R}^{B \times 32 \times 4}$, which is split into normalized local poses $\hat{\mathbf{p}}_t = (\hat{x}_t, \hat{y}_t, \hat{\psi}_t)$ and per-step stopping logits $\hat{z}_t^{\text{stop}}$. Predicting all $32$ future waypoints and stop probabilities in parallel eliminates autoregressive error compounding and covers the full $T \le 26$ LCVN horizon with headroom.
 
+\subsubsection{Dual-Image RGB-D Temporal Variant (Phase~J)}
+To test whether explicit geometric depth cues mitigate single-frame indoor scale ambiguity, our Phase~J variant (\texttt{3b\_rgbd}) feeds a dual-image multimodal prompt into \texttt{Qwen2.5-VL-3B}: the initial RGB frame $I_0$ ($392\times 392$) paired with a monocular relative depth map ($224\times 224$) generated offline via \texttt{Depth-Anything-V2-Small}~\cite{yang2024depthanythingv2}, decoded through a 2-layer \texttt{TemporalEncoder} ahead of \texttt{MLPResNet}.
+
 % ------------------------------------------------------------------------------
 \subsection{Differentiable Metric-Aware and Action-Frame Losses}
 \label{sec:method_losses}

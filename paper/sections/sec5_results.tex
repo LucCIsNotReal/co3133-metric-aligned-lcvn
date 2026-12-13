@@ -37,7 +37,7 @@ Method / Ablation Stage & Setting & \texttt{tartan}$^\dagger$ & \texttt{scand} &
 9. 7B + Mirror TTA + Style-Triplet & Transductive & 60.20 & \textbf{52.62} & 45.68 & 38.95 & 36.69 \\
 10. Cross-Scale 7B + 3B Pool & Ensemble & \textbf{60.29} & 52.47 & \textbf{45.89} & \textbf{39.53} & 38.69 \\
 \bottomrule
-\multicolumn{7}{@{}l}{\scriptsize $^\dagger$\,\texttt{tartan\_drive} (\texttt{val\_unseen}, $N=300$); all others \texttt{val\_seen} ($N=75$).}
+\multicolumn{7}{@{}l}{\scriptsize $^\dagger$\,\texttt{tartan\_drive} (\texttt{val\_unseen}, $N=300$); all others \texttt{val\_seen} ($N=75$). Rows~3--8 use default single-episode decoding (\texttt{step\_mult}$=1.0$, \texttt{shrink}$=1.0$, per-source $s_{\text{src}}$).}
 \end{tabular}%
 }
 \end{table}
@@ -58,11 +58,12 @@ To eliminate small-sample concerns on the local validation subsets ($N=75/300$),
 \toprule
 Phase & Submission Architecture & SR $\uparrow$ & ATE $\downarrow$ & RPE $\downarrow$ & FRF $\uparrow$ & HTF $\uparrow$ & Score $\uparrow$ \\
 \midrule
-Phase G.1 & 3B RGB Ensemble + Hybrid Blend & 0.4374 & $\sim$1.78 & 0.2599 & $\sim$0.583 & 0.8575 & 48.9634 \\
+Phase G.1$^\ast$ & 3B RGB Ensemble + Hybrid Blend & 0.4374 & $\sim$1.78 & 0.2599 & $\sim$0.583 & 0.8575 & 48.9634 \\
 Phase H & Cross-Scale 7B + 3B + Soft-Fr\'echet & 0.4576 & 1.7421 & 0.2237 & 0.5834 & 0.8548 & 49.0462 \\
 Phase I (Best) & FRF/HTF (\texttt{shrink}, \texttt{yaw\_shrink}) + \texttt{pooled\_mbr} & 0.4854 & \textbf{1.7372} & \textbf{0.2221} & \textbf{0.5855} & 0.8573 & \textbf{49.5181} \\
 Phase J & 8-Model Cross-Modal (+3B RGB-D Temporal) & \textbf{0.4856} & 1.7399 & 0.2221 & 0.5847 & \textbf{0.8573} & 49.4638 \\
 \bottomrule
+\multicolumn{8}{@{}l}{\scriptsize $^\ast$Archived Phase~G.1 CodaBench log recorded exact 4--6 digit Score/SR/RPE/HTF and rounded ATE/FRF.}
 \end{tabular}%
 }
 \end{table}
@@ -283,8 +284,12 @@ Two complementary conclusions emerge from Table~\ref{tab:oof_gate}. First, Phase
 Crucially, Phase~I2 did not catastrophically collapse: on \texttt{tartan\_drive}, \texttt{stanford}, and \texttt{sacson}, its OOF scores still slightly exceed the Phase~H baseline. Rejecting Phase~I2 is therefore a deliberate exercise in conservative variance control---preventing optimistic in-sample tuning from replacing a lower-variance incumbent. Moreover, the error magnitudes diagnose saturation rather than mere small-sample noise: among identical $N=75$ splits, \texttt{scand} ($-1.8436$) and \texttt{sacson} ($-1.2233$) overfit far more sharply than \texttt{recon} ($-0.3437$), and even the $4\times$ larger unseen \texttt{tartan\_drive} split ($N=300$) degrades by $-0.4676$. Once true post-processing signal saturates (as foreshadowed by the $<0.10$ Phase~H$\to$I gains), additional optimization rounds fit fold-specific noise; retaining OOF-gated Phase~I ensures reported performance reflects expected test-time generalization.
 
 % ------------------------------------------------------------------------------
-\subsection{Failure Mode Taxonomy}
+\subsection{Failure Mode Taxonomy and Qualitative Trajectory Analysis}
 \label{subsec:failure_taxonomy}
+
+Figure~\ref{fig:qualitative} visualizes four real validation episodes extracted directly from our cached predictions, pairing two representative outdoor successes (\texttt{tartan\_drive} unseen and \texttt{scand}) with two representative indoor failures (\texttt{sacson} blind turn and \texttt{stanford} high-density steps).
+
+\input{sections/fig_qualitative}
 
 Synthesizing Tables~\ref{tab:main_results}--\ref{tab:oof_gate} and Fig.~\ref{fig:frf_htf_gap}, we classify residual open-loop navigation errors into four distinct metric signatures:
 \begin{enumerate}

@@ -52,7 +52,7 @@ Finally, Colab's Python~3.13 container requires a one-line \texttt{torchao} comp
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of Trained Model Branches Used Across Phases~D--J (All Trained for 1 Epoch, Effective Batch~16, AdamW $\text{lr}=10^{-4}$).}
+\caption{Summary of Trained Model Branches Used Across Phases~D--J (Trained for 1 Epoch / 86,439 Samples Except \texttt{merged24k} at 24k Samples; Effective Batch~16, AdamW $\text{lr}=10^{-4}$).}
 \label{tab:model_branches}
 \renewcommand{\arraystretch}{1.08}
 \scriptsize
@@ -101,7 +101,7 @@ Phase F & Multi-checkpoint blending & Implemented \texttt{ensemble.py}, \texttt{
 Phase G & Mirror TTA \& per-source tuning & Built \texttt{generate\_mirror\_tta\_cache.py}, \texttt{phase\_g\_core.py}, and \texttt{tune\_phase\_g\_per\_source.py}; calibrated per-source \texttt{stop\_threshold}, \texttt{step\_mult}, and \texttt{shrink\_factor} (\texttt{postprocess\_phase\_g.json}). \\
 Phase H & 7B FRF head \& \texttt{cross\_scale} & Trained \texttt{Qwen2.5-VL-7B} + \texttt{head\_b\_qwen7b\_frf} ($3{,}403$ resumed steps, eff.\ batch 16); formed the 6-model pool (\texttt{qwen7b}, \texttt{qwen7b\_mirror} + four 3B branches) and benchmarked \texttt{cross\_scale} vs.\ \texttt{7b\_tta\_support}. \\
 Phases I/I2 & OOF triplets \& acceptance gate & Implemented \texttt{phase\_i\_make\_val\_triplets.py} for out-of-fold validation; tuned \texttt{yaw\_shrink}, \texttt{pooled\_mbr}~\cite{kumar2004mbr}, and \texttt{retrieval\_weight}; gate accepted Phase~I and rejected overfit Phase~I2 ($\texttt{oof\_delta} < 0$). \\
-Phase J & Deps, VRAM smoke \& ZIP audit & Standardized \texttt{phase\_j\_check\_deps.py}, \texttt{phase\_j\_smoke\_vram\_wrapper.sh}, \texttt{verify\_phase\_h\_config.py}, and \texttt{validate\_phase\_h\_zips.py} for 100\% schema, row-count, and finite-value compliance. \\
+Phase J & 3B RGB-D Temporal \& release audit & Trained dual-image \texttt{3b\_rgbd} (\texttt{Depth-Anything-V2-Small}~\cite{yang2024depthanythingv2} depth maps + 2-layer \texttt{TemporalEncoder}, 5,403 steps) for the 8-model cross-modal ensemble, plus dependency, VRAM smoke, and ZIP audits (\texttt{phase\_j\_check\_deps.py}, \texttt{validate\_phase\_h\_zips.py}). \\
 \bottomrule
 \end{tabularx}
 \end{table}
