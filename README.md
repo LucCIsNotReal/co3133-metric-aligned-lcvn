@@ -466,7 +466,10 @@ python worldnav/scripts/evaluate_phase_h.py \
 
 ## 6. Checkpoints and cached predictions
 
-Checkpoints are not stored in git. Each checkpoint directory contains
+Checkpoints are not stored in git due to file size; trained model checkpoints and artifacts are hosted on Google Drive:
+- **Model Checkpoints (Google Drive):** <https://drive.google.com/drive/folders/1dEcBwfauR8XLdAO3dfnaZrdJiKTZ8Xwu?usp=drive_link>
+
+Each checkpoint directory contains
 `head_b.pt` (Head B weights + `lora_state_dict`) and the saved processor
 configuration. The recorded model pool is:
 
