@@ -47,7 +47,7 @@ To overcome the step-index drift, heading discontinuities, asymmetric length pen
 \node[box, text width=34mm, right=of t_in] (t_vlm) {
     \textbf{Qwen2.5-VL (3B/7B)}\\
     In-Place LLM LoRA\\
-    ($r{=}16, \alpha{=}32$; ViT frozen)
+    ($r{=}16/32, \alpha{=}32/64$; ViT frozen)
 };
 
 \node[cyanbox, text width=30mm, right=of t_vlm] (t_q) {
@@ -241,7 +241,7 @@ Scale $k$ & Shape $1{-}|k{-}1|$ & Length $\min(1, 1/k)$ & $\text{FRF}(k)$ & Pena
 Early Vision--Language--Action (VLA) models decode robot actions autoregressively as discretized text tokens~\cite{kim2024openvla}, which in open-loop navigation suffers from exposure bias, step-index drift under sparse waypoints, and sequential decoding latency. Inspired by OpenVLA-OFT~\cite{kim2025openvlaoft}, we replace autoregressive action generation with a single-pass parallel continuous regression architecture (\texttt{Head B}) built on top of \texttt{Qwen2.5-VL-3B-Instruct} ($H = 2048$) and \texttt{Qwen2.5-VL-7B-Instruct} ($H = 3584$)~\cite{bai2025qwen25vl}.
 
 \subsubsection{In-Place LLM LoRA with Vision-Tower Exclusion}
-To adapt the pretrained multimodal backbone efficiently while preserving the exact module tree required by our wrapper (\texttt{HeadBModel} invokes \texttt{base\_model.model} and \texttt{get\_input\_embeddings} directly), we inject low-rank adapters~\cite{hu2022lora} \emph{in place} via \texttt{inject\_head\_b\_lora} (backed by PEFT's \texttt{inject\_adapter\_in\_model}) rather than wrapping the model in a proxy container. We configure rank $r = 16$, scaling $\alpha = 32$ ($\alpha / r = 2.0$), and $\texttt{bias} = \text{"none"}$ across all seven language-model linear projections (\texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, \texttt{o\_proj}, \texttt{gate\_proj}, \texttt{up\_proj}, \texttt{down\_proj}).
+To adapt the pretrained multimodal backbone efficiently while preserving the exact module tree required by our wrapper (\texttt{HeadBModel} invokes \texttt{base\_model.model} and \texttt{get\_input\_embeddings} directly), we inject low-rank adapters~\cite{hu2022lora} \emph{in place} via \texttt{inject\_head\_b\_lora} (backed by PEFT's \texttt{inject\_adapter\_in\_model}) rather than wrapping the model in a proxy container. We configure rank $r = 16$, scaling $\alpha = 32$ for the 3B branches and $r = 32$, $\alpha = 64$ for the 7B FRF branch (preserving $\alpha / r = 2.0$), with $\texttt{bias} = \text{"none"}$ across all seven language-model linear projections (\texttt{q\_proj}, \texttt{k\_proj}, \texttt{v\_proj}, \texttt{o\_proj}, \texttt{gate\_proj}, \texttt{up\_proj}, \texttt{down\_proj}).
 
 Crucially, Qwen2.5-VL's ViT vision encoder also names its feed-forward layers \texttt{gate\_proj}, \texttt{up\_proj}, and \texttt{down\_proj}. Na\"ive substring matching would inadvertently unfreeze vision MLP blocks and distort pretrained spatial features. We therefore filter target modules using a negative-lookahead regular expression:
 \begin{center}
