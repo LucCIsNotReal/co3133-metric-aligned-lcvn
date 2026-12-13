@@ -11,6 +11,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \graphicspath{{figures/}}
+\usepackage{capt-of}
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -60,6 +61,15 @@ Student IDs: 2411759, 2310270 \\
 \email{\{kien.nguyen36503, bao.truongluc2005\}@hcmut.edu.vn}}
 
 \maketitle
+
+\vspace{-6pt}
+\begin{center}
+\includegraphics[width=\textwidth]{navila_real_space_samples.jpg}
+\vspace{-4pt}
+\captionof{figure}{NaVILA sample predictions in real-space indoor navigation experiments (reproduced from~\cite{cheng2024navila}), illustrating closed-loop step-by-step mid-level command prediction (e.g., ``move forward 75 cm'', ``turn left 45 degree''). In contrast to such iterative closed-loop planners, our work addresses single-shot open-loop trajectory synthesis from a single initial RGB observation $I_0$ across five heterogeneous robot embodiments.}
+\label{fig:navila_teaser}
+\end{center}
+\vspace{4pt}
 
 \begin{abstract}
 Open-loop language-conditioned visual navigation (LCVN) requires an embodied agent to predict an entire future trajectory and stopping point from a single initial RGB observation and one natural-language instruction, without intermediate visual feedback. Standard autoregressive Vision--Language Models (VLMs) struggle on this task due to step-index drift under sparse waypoint decoding, heading discontinuities from premature angle wrapping, insensitivity to asymmetric route-length penalties, and wide stride disparities across heterogeneous robot embodiments. In this work, we present a metric-aligned open-loop navigation framework built upon \texttt{Qwen2.5-VL} (3B/7B) with in-place LLM LoRA adaptation and an OpenVLA-OFT-inspired parallel trajectory regression head (\texttt{Head B}, $Q=32$ learnable action query tokens). We train the model with differentiable, metric-aware losses---combining SmoothL1 step deltas, an asymmetric length penalty ($\beta_{\text{over}}=2.5$) mirroring Full Route Fidelity (FRF), cosine heading alignment mirroring Heading Turn Fidelity (HTF), and local action-frame supervision. At inference time, we integrate continuous unwrapped yaw representation, mirror test-time augmentation (Mirror TTA), six-model pooled Minimum Bayes Risk (MBR) decoding, per-source \texttt{cross\_scale} adaptation across five robot datasets, and a strict out-of-fold (OOF) acceptance gate to prevent post-processing overfitting. Evaluated on the 85.3\,GB \texttt{fly1113/LCVN} benchmark, our standalone single-episode 7B FRF model (\texttt{head\_b\_qwen7b\_frf}, with no ensembling or triplet pooling) raises unseen \texttt{tartan\_drive} performance from 28.28 (heuristic) and 18.46 (text retrieval) to \textbf{57.93} (and \textbf{58.93} with single-episode Mirror TTA), while our full OOF-gated cross-scale ensemble reaches \textbf{60.32} on \texttt{val\_unseen} (SR $24.0\% \to \mathbf{43.0\%}$, $\text{HTF}=0.9733$), outperforms 7B-dominated TTA pooling across all 5/5 robot sources under identical scale calibration, and achieves \textbf{49.52} composite score (SR \textbf{48.54\%}) on the full 15,303-episode official CodaBench test split. Code and reproducible artifacts are publicly available at \url{https://github.com/kien17/co3133-metric-aligned-lcvn}, and trained checkpoints are hosted at \url{https://drive.google.com/drive/folders/1aTnKFCYojGQcy8qwkhVB-lOFlPhn-lJl?usp=drive_link}.

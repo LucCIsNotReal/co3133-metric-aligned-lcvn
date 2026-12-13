@@ -1,0 +1,41 @@
+\begin{figure}[htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccc@{}}
+\includegraphics[height=1.65cm]{source_tartan_drive.jpg} &
+\includegraphics[height=1.65cm]{source_scand.jpg} &
+\includegraphics[height=1.65cm]{source_recon.jpg} &
+\includegraphics[height=1.65cm]{source_sacson.jpg} &
+\includegraphics[height=1.65cm]{source_stanford.jpg} \\
+\scriptsize\textbf{\texttt{tartan\_drive}} &
+\scriptsize\textbf{\texttt{scand}} &
+\scriptsize\textbf{\texttt{recon}} &
+\scriptsize\textbf{\texttt{sacson}} &
+\scriptsize\textbf{\texttt{stanford}} \\[-1pt]
+\tiny Off-road (unseen) &
+\tiny Campus outdoor &
+\tiny Outdoor Jackal &
+\tiny Cluttered indoor &
+\tiny Slow indoor / sim \\[-1pt]
+\tiny $s{=}0.523\text{\,m}$, $|\Delta\psi|{\le}0.17$ &
+\tiny $s{=}0.355\text{\,m}$, $|\Delta\psi|{\le}0.48$ &
+\tiny $s{=}0.257\text{\,m}$, $|\Delta\psi|{\le}1.87$ &
+\tiny $s{=}0.248\text{\,m}$, $|\Delta\psi|{\le}2.82$ &
+\tiny $s{=}0.147\text{\,m}$, $|\Delta\psi|{\le}0.63$
+\end{tabular}%
+}
+
+\vspace{4pt}
+\noindent\fcolorbox{gray!45}{ieeegray}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+\scriptsize
+\textbf{Example 3-Style Instruction Triplet (\texttt{recon}, \texttt{jackal\_2019-08-13-16-03-57\_21\_r00\_3}):}\\[2pt]
+\textbf{Concise:} ``Walk straight along the grassy path, then turn left and stop near the white building.''\\[1pt]
+\textbf{Intricate:} ``Start by walking straight across the grassy area towards the paved path. As you approach the path, continue forward, keeping the long beige building on your right and the smaller white building on your left. Once you reach the paved walkway, turn left to face the white building and stop near its entrance.''\\[1pt]
+\textbf{Landmark-grounded:} ``Walk straight towards the paved path between the grassy areas. Upon reaching the path, turn left towards the small white building and stop near its door.''
+\end{minipage}%
+}
+\caption{Representative initial egocentric RGB observations ($I_0$) across the five robot embodiments in \texttt{fly1113/LCVN}~\cite{lcvn2026dataset} (top) and an example three-style instruction triplet sharing the identical \texttt{recon} frame $I_0$ (bottom). Visually comparing the scenes highlights the $3.6\times$ stride dynamic range ($s_{\text{src}}$ in $\text{m/step}$) and the transition from open outdoor sightlines (\texttt{tartan\_drive}, \texttt{scand}) to tight indoor geometry (\texttt{sacson}, \texttt{stanford}).}
+\label{fig:dataset_overview}
+\end{figure}

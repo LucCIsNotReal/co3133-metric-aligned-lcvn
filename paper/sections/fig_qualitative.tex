@@ -1,10 +1,17 @@
 \begin{figure}[htbp]
 \centering
-\setlength{\tabcolsep}{2pt}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{cc}
+% --- Row (a): tartan_drive ---
+\noindent\begin{minipage}[c]{0.42\textwidth}
+\centering
+{\scriptsize\textbf{(a) Success: \texttt{tartan\_drive} (unseen)}}\\
+{\tiny (endpoint err: $1.87\text{\,m}$)}\\[2pt]
+\includegraphics[height=2.05cm, width=0.98\linewidth, keepaspectratio]{qual_tartan_drive.jpg}\\[2pt]
+{\raggedright\tiny\textit{``Drive straight across the gravel lot, then turn right and continue forward. Turn right again and proceed straight, then make a final right turn and stop in the open area.''}\par}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.56\textwidth}
+\centering
 \begin{tikzpicture}
-\begin{axis}[width=5.8cm, height=4.3cm, title={\scriptsize\textbf{(a) Success: \texttt{tartan\_drive} (unseen)}\\\tiny``Drive straight across the gravel lot, then turn rig...'' (err: 1.87\,m)}, title style={align=center, yshift=-2pt}, xlabel={\tiny Lateral $-y$ (m)}, ylabel={\tiny Forward $x$ (m)}, tick label style={font=\tiny}, grid=both, grid style={dotted, gray!50}, legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, draw=gray!50, fill=white, fill opacity=0.85, inner sep=1.5pt}]
+\begin{axis}[width=0.98\linewidth, height=3.25cm, xlabel={\tiny Lateral $-y$ (m)}, ylabel={\tiny Forward $x$ (m)}, xlabel style={yshift=3pt}, ylabel style={yshift=-4pt}, tick label style={font=\tiny}, grid=both, grid style={dotted, gray!50}, legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, draw=gray!50, fill=white, fill opacity=0.85, inner sep=1.2pt}]
 \addplot[black, line width=1.1pt] coordinates {(-0.00,0.00) (0.14,0.52) (0.30,0.96) (0.51,1.39) (0.74,1.80) (1.18,1.73) (1.53,2.13) (1.87,2.45) (2.22,2.74) (2.66,3.04) (3.06,3.27) (3.48,3.49) (3.94,3.21) (4.40,3.33) (4.94,3.42) (5.43,3.45) (5.93,3.45) (6.42,3.39) (6.90,3.30) (7.14,2.80)};\addlegendentry{GT}
 \addplot[gray, dashed, line width=0.8pt] coordinates {(-0.00,0.00) (0.01,0.46) (-0.00,0.97) (-0.02,1.50) (-0.02,1.96) (-0.04,2.57) (-0.07,2.90) (-0.05,3.28) (-0.10,3.77) (-0.13,4.18) (-0.11,4.34) (-0.19,4.65) (-0.15,5.10) (-0.17,5.43) (-0.15,6.40) (-0.19,6.00) (-0.15,6.21) (-0.20,6.67) (-0.16,6.99)};\addlegendentry{3B \texttt{merged24k}}
 \addplot[ieeeblue, dashdotted, line width=0.9pt] coordinates {(-0.00,0.00) (0.02,0.31) (0.04,0.77) (0.09,1.28) (0.18,1.74) (0.34,2.13) (0.56,2.44) (0.83,2.65) (1.17,2.80) (1.47,2.95) (1.79,3.13) (2.09,3.38) (2.36,3.56) (2.65,3.74) (2.90,3.90) (3.21,3.99) (3.49,4.05) (3.79,4.21) (4.13,4.36) (4.49,4.54) (4.86,4.48) (5.18,4.42) (5.44,4.43) (5.71,4.49) (5.98,4.60) (6.32,4.85) (6.65,5.05)};\addlegendentry{7B FRF}
@@ -12,9 +19,20 @@
 \addplot[only marks, mark=star, mark size=2.4pt, black] coordinates {(7.14,2.80)};
 \end{axis}
 \end{tikzpicture}
-&
+\end{minipage}
+\par\vspace{5pt}
+% --- Row (b): scand ---
+\noindent\begin{minipage}[c]{0.42\textwidth}
+\centering
+{\scriptsize\textbf{(b) Success: \texttt{scand} (outdoor)}}\\
+{\tiny (endpoint err: $0.47\text{\,m}$)}\\[2pt]
+\includegraphics[height=2.05cm, width=0.98\linewidth, keepaspectratio]{qual_scand.jpg}\\[2pt]
+{\raggedright\tiny\textit{``Walk straight ahead under the overpass and stop near the metal plate on the ground.''}\par}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.56\textwidth}
+\centering
 \begin{tikzpicture}
-\begin{axis}[width=5.8cm, height=4.3cm, title={\scriptsize\textbf{(b) Success: \texttt{scand} (outdoor)}\\\tiny``Walk straight ahead under the overpass and stop nea...'' (err: 0.47\,m)}, title style={align=center, yshift=-2pt}, xlabel={\tiny Lateral $-y$ (m)}, ylabel={\tiny Forward $x$ (m)}, tick label style={font=\tiny}, grid=both, grid style={dotted, gray!50}]
+\begin{axis}[width=0.98\linewidth, height=3.25cm, xlabel={\tiny Lateral $-y$ (m)}, ylabel={\tiny Forward $x$ (m)}, xlabel style={yshift=3pt}, ylabel style={yshift=-4pt}, tick label style={font=\tiny}, grid=both, grid style={dotted, gray!50}]
 \addplot[black, line width=1.1pt] coordinates {(-0.00,0.00) (-0.02,0.34) (-0.04,0.67) (-0.08,1.08) (-0.10,1.42) (-0.13,1.79) (-0.15,2.20) (-0.17,2.56) (-0.19,2.97) (-0.23,3.30) (-0.27,3.65) (-0.32,4.06)};
 \addplot[gray, dashed, line width=0.8pt] coordinates {(-0.00,0.00) (-0.01,0.27) (-0.00,0.60) (-0.02,0.96) (-0.02,1.28) (-0.02,1.61) (-0.03,1.99) (-0.02,2.27) (-0.03,2.86) (-0.06,3.28) (-0.05,3.63) (-0.11,4.04) (-0.09,4.51) (-0.09,5.00) (-0.10,4.36) (-0.08,5.57) (-0.10,6.35)};
 \addplot[ieeeblue, dashdotted, line width=0.9pt] coordinates {(-0.00,0.00) (0.00,0.27) (0.00,0.62) (-0.00,0.97) (-0.01,1.33) (-0.01,1.68) (-0.01,2.02) (-0.02,2.34) (-0.02,2.65) (-0.02,2.95) (-0.04,3.27) (-0.03,3.59) (-0.04,3.93) (-0.04,4.26) (-0.04,4.59)};
@@ -22,9 +40,20 @@
 \addplot[only marks, mark=star, mark size=2.4pt, black] coordinates {(-0.32,4.06)};
 \end{axis}
 \end{tikzpicture}
-\\[4pt]
+\end{minipage}
+\par\vspace{5pt}
+% --- Row (c): sacson ---
+\noindent\begin{minipage}[c]{0.42\textwidth}
+\centering
+{\scriptsize\textbf{(c) Failure: \texttt{sacson} (blind turn)}}\\
+{\tiny (endpoint err: $3.93\text{\,m}$)}\\[2pt]
+\includegraphics[height=2.05cm, width=0.98\linewidth, keepaspectratio]{qual_sacson.jpg}\\[2pt]
+{\raggedright\tiny\textit{``Walk straight ahead, then turn left and stop near the staircase.''}\par}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.56\textwidth}
+\centering
 \begin{tikzpicture}
-\begin{axis}[width=5.8cm, height=4.3cm, title={\scriptsize\textbf{(c) Failure: \texttt{sacson} (blind turn)}\\\tiny``Walk straight ahead, then turn left and stop near t...'' (err: 3.93\,m)}, title style={align=center, yshift=-2pt}, xlabel={\tiny Lateral $-y$ (m)}, ylabel={\tiny Forward $x$ (m)}, tick label style={font=\tiny}, grid=both, grid style={dotted, gray!50}]
+\begin{axis}[width=0.98\linewidth, height=3.25cm, xlabel={\tiny Lateral $-y$ (m)}, ylabel={\tiny Forward $x$ (m)}, xlabel style={yshift=3pt}, ylabel style={yshift=-4pt}, tick label style={font=\tiny}, grid=both, grid style={dotted, gray!50}]
 \addplot[black, line width=1.1pt] coordinates {(-0.00,0.00) (-0.00,0.34) (-0.03,0.72) (-0.11,1.05) (-0.27,1.35) (-0.52,1.60) (-0.81,1.79) (-1.16,1.94) (-1.48,2.05) (-1.84,2.16) (-2.17,2.26) (-2.49,2.36) (-2.85,2.47) (-3.18,2.54) (-3.55,2.60) (-3.87,2.63) (-4.22,2.63) (-4.54,2.67) (-4.86,2.70)};
 \addplot[gray, dashed, line width=0.8pt] coordinates {(-0.00,0.00) (-0.01,0.21) (-0.01,0.43) (-0.01,0.66) (-0.01,0.89) (-0.01,1.09) (-0.04,1.23) (-0.04,1.38) (-0.05,1.63) (-0.06,1.73) (-0.08,1.95) (-0.09,2.02) (-0.09,2.21) (-0.10,2.38) (-0.07,2.89) (-0.12,2.89) (-0.10,2.79) (-0.12,3.09)};
 \addplot[ieeeblue, dashdotted, line width=0.9pt] coordinates {(-0.00,0.00) (0.00,0.14) (-0.00,0.36) (-0.02,0.59) (-0.04,0.81) (-0.06,1.01) (-0.09,1.18) (-0.14,1.30) (-0.21,1.45) (-0.29,1.61) (-0.37,1.80) (-0.47,1.98) (-0.58,2.17) (-0.65,2.32) (-0.73,2.50) (-0.84,2.69) (-0.91,2.88) (-0.96,3.08)};
@@ -32,9 +61,20 @@
 \addplot[only marks, mark=star, mark size=2.4pt, black] coordinates {(-4.86,2.70)};
 \end{axis}
 \end{tikzpicture}
-&
+\end{minipage}
+\par\vspace{5pt}
+% --- Row (d): stanford ---
+\noindent\begin{minipage}[c]{0.42\textwidth}
+\centering
+{\scriptsize\textbf{(d) Failure: \texttt{stanford} (dense steps)}}\\
+{\tiny (endpoint err: $1.31\text{\,m}$)}\\[2pt]
+\includegraphics[height=2.05cm, width=0.98\linewidth, keepaspectratio]{qual_stanford.jpg}\\[2pt]
+{\raggedright\tiny\textit{``Walk straight down the hallway and stop near the person standing at the end.''}\par}
+\end{minipage}\hfill%
+\begin{minipage}[c]{0.56\textwidth}
+\centering
 \begin{tikzpicture}
-\begin{axis}[width=5.8cm, height=4.3cm, title={\scriptsize\textbf{(d) Failure: \texttt{stanford} (dense steps)}\\\tiny``Walk straight down the hallway and stop near the pe...'' (err: 1.31\,m)}, title style={align=center, yshift=-2pt}, xlabel={\tiny Lateral $-y$ (m)}, ylabel={\tiny Forward $x$ (m)}, tick label style={font=\tiny}, grid=both, grid style={dotted, gray!50}]
+\begin{axis}[width=0.98\linewidth, height=3.25cm, xlabel={\tiny Lateral $-y$ (m)}, ylabel={\tiny Forward $x$ (m)}, xlabel style={yshift=3pt}, ylabel style={yshift=-4pt}, tick label style={font=\tiny}, grid=both, grid style={dotted, gray!50}]
 \addplot[black, line width=1.1pt] coordinates {(-0.00,0.00) (-0.01,0.07) (-0.05,0.19) (-0.11,0.32) (-0.19,0.43) (-0.28,0.54) (-0.37,0.64) (-0.46,0.74) (-0.55,0.83) (-0.65,0.92) (-0.74,1.01) (-0.83,1.10) (-0.91,1.18) (-0.99,1.26) (-1.07,1.33) (-1.14,1.39) (-1.17,1.43) (-1.19,1.45) (-1.21,1.48)};
 \addplot[gray, dashed, line width=0.8pt] coordinates {(-0.00,0.00) (-0.00,0.11) (-0.01,0.27) (-0.01,0.38) (-0.01,0.51) (-0.01,0.66) (-0.02,0.85) (-0.03,0.86) (-0.03,0.99) (-0.04,1.10) (-0.04,1.28) (-0.06,1.37) (-0.06,1.53) (-0.06,1.68) (-0.04,1.80) (-0.06,1.82) (-0.06,1.88) (-0.06,2.14)};
 \addplot[ieeeblue, dashdotted, line width=0.9pt] coordinates {(-0.00,0.00) (0.00,0.10) (0.00,0.25) (0.00,0.40) (-0.00,0.55) (-0.00,0.70) (-0.00,0.84) (-0.01,0.97) (-0.01,1.11) (-0.01,1.25) (-0.02,1.39) (-0.01,1.52) (-0.01,1.67) (-0.01,1.80) (-0.01,1.94) (-0.02,2.08)};
@@ -42,8 +82,7 @@
 \addplot[only marks, mark=star, mark size=2.4pt, black] coordinates {(-1.21,1.48)};
 \end{axis}
 \end{tikzpicture}
-\end{tabular}%
-}
-\caption{Qualitative bird's-eye trajectory comparison on real validation episodes (start at $(0,0)$, star marks GT goal). \textbf{(a)--(b)}~Representative outdoor successes where 7B FRF and Mirror TTA closely track ground truth and improve over 3B \texttt{merged24k}. \textbf{(c)--(d)}~Representative indoor failures illustrating an occluded blind turn (\texttt{sacson}) and dense-step lateral deviation despite reaching near the goal (\texttt{stanford}).}
+\end{minipage}
+\caption{Qualitative multimodal episode analysis pairing each initial egocentric RGB observation $I_0$ from \texttt{fly1113/LCVN}~\cite{lcvn2026dataset} and full natural-language instruction (left) with bird's-eye trajectory predictions starting at $(0,0)$ (right, star marks GT goal). \textbf{(a)--(b)}~Outdoor successes where \texttt{7B FRF} and \texttt{7B+TTA} follow open visual sightlines (\texttt{tartan\_drive} gravel lot, \texttt{scand} metal plate under the overpass) and substantially improve over 3B \texttt{merged24k}. \textbf{(c)--(d)}~Indoor failures illustrating blind-corner occlusion in \texttt{sacson} (the post-turn staircase corridor is hidden behind the left wall in $I_0$) and dense-step lateral deviation despite stopping near the goal in \texttt{stanford}.}
 \label{fig:qualitative}
 \end{figure}

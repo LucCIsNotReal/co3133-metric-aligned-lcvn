@@ -1,0 +1,198 @@
+{
+  "qualitative": [
+    {
+      "key": "tartan_drive",
+      "filename": "qual_tartan_drive.jpg",
+      "split": "val_unseen",
+      "tar_dir": "val_unseen/20210903_81_0001_10_0",
+      "episode_id": "20210903_81_0001_10_0",
+      "num_frames": 20,
+      "instruction": "Drive straight across the gravel lot, then turn right and continue forward. Turn right again and proceed straight, then make a final right turn and stop in the open area.",
+      "expected_end_neg_yx": [
+        7.14,
+        2.8
+      ],
+      "verified_gt_end_neg_yx": [
+        7.1351,
+        2.7978
+      ],
+      "endpoint_diff_m": 0.00539,
+      "paper_err_m": 1.87,
+      "image_size": [
+        512,
+        272
+      ]
+    },
+    {
+      "key": "scand",
+      "filename": "qual_scand.jpg",
+      "split": "val_seen",
+      "tar_dir": "val_seen/random_mdps_B_Spot_Dobie_Library_Thu_Nov_11_74_4_5_0_0",
+      "episode_id": "random_mdps_B_Spot_Dobie_Library_Thu_Nov_11_74_4_5_0_0",
+      "num_frames": 12,
+      "instruction": "Walk straight ahead under the overpass and stop near the metal plate on the ground.",
+      "expected_end_neg_yx": [
+        -0.32,
+        4.06
+      ],
+      "verified_gt_end_neg_yx": [
+        -0.3184,
+        4.0567
+      ],
+      "endpoint_diff_m": 0.00366,
+      "paper_err_m": 0.47,
+      "image_size": [
+        320,
+        240
+      ]
+    },
+    {
+      "key": "sacson",
+      "filename": "qual_sacson.jpg",
+      "split": "val_seen",
+      "tar_dir": "val_seen/Feb-16-2023-bww1-intloss_00000012_0_2_0_0",
+      "episode_id": "Feb-16-2023-bww1-intloss_00000012_0_2_0_0",
+      "num_frames": 19,
+      "instruction": "Walk straight ahead, then turn left and stop near the staircase.",
+      "expected_end_neg_yx": [
+        -4.86,
+        2.7
+      ],
+      "verified_gt_end_neg_yx": [
+        -4.8593,
+        2.7023
+      ],
+      "endpoint_diff_m": 0.00236,
+      "paper_err_m": 3.93,
+      "image_size": [
+        160,
+        120
+      ]
+    },
+    {
+      "key": "stanford",
+      "filename": "qual_stanford.jpg",
+      "split": "val_seen",
+      "tar_dir": "val_seen/no3vcF_12_0_0_0_0",
+      "episode_id": "no3vcF_12_0_0_0_0",
+      "num_frames": 19,
+      "instruction": "Walk straight down the hallway and stop near the person standing at the end.",
+      "expected_end_neg_yx": [
+        -1.21,
+        1.48
+      ],
+      "verified_gt_end_neg_yx": [
+        -1.2063,
+        1.4754
+      ],
+      "endpoint_diff_m": 0.00589,
+      "paper_err_m": 1.31,
+      "image_size": [
+        160,
+        120
+      ]
+    }
+  ],
+  "overview": [
+    {
+      "source": "tartan_drive",
+      "filename": "source_tartan_drive.jpg",
+      "split": "val_unseen",
+      "tar_dir": "val_unseen/20210829_46_0001_09_0",
+      "episode_id": "20210829_46_0001_09_0",
+      "num_frames": 13,
+      "step_scale_m": 0.523,
+      "instructions": {
+        "concise": "Drive straight along the dirt path and stop at the end of the trail.",
+        "intricate": "Proceed forward along the narrow, rocky dirt trail surrounded by dense green vegetation and tall grass on both sides. The path remains straight with a slight uphill gradient, flanked by thick bushes and trees. Continue driving steadily along this unpaved route until you reach the end of the visible path, then stop.",
+        "landmark_grounded": "Drive straight along the dirt path bordered by tall grass and dense bushes. Continue forward until the trail ends near the tree line, then stop."
+      },
+      "image_size": [
+        512,
+        272
+      ],
+      "pick_index": 287,
+      "pool_size": 1436
+    },
+    {
+      "source": "scand",
+      "filename": "source_scand.jpg",
+      "split": "val_seen",
+      "tar_dir": "val_seen/random_mdps_A_Spot_AHG_Library_Fri_Nov_5_21_4_32_0_0",
+      "episode_id": "random_mdps_A_Spot_AHG_Library_Fri_Nov_5_21_4_32_0_0",
+      "num_frames": 13,
+      "step_scale_m": 0.355,
+      "instructions": {
+        "concise": "Walk straight ahead on the paved plaza and stop near the end of the path.",
+        "intricate": "Proceed straight along the wide, herringbone-patterned paved plaza under a clear blue sky. You will pass a blue banner on your left and several people walking in the distance. Continue walking forward along the tactile paving strip on the ground until you reach the end of the path, then stop.",
+        "landmark_grounded": "Walk straight ahead on the paved plaza, passing the blue banner on the left. Continue forward along the tactile paving strip and stop near the end of the path."
+      },
+      "image_size": [
+        320,
+        240
+      ],
+      "pick_index": 89,
+      "pool_size": 445
+    },
+    {
+      "source": "recon",
+      "filename": "source_recon.jpg",
+      "split": "val_seen",
+      "tar_dir": "val_seen/jackal_2019-08-13-16-03-57_21_r00_3_0_0",
+      "episode_id": "jackal_2019-08-13-16-03-57_21_r00_3_0_0",
+      "num_frames": 14,
+      "step_scale_m": 0.257,
+      "instructions": {
+        "concise": "Walk straight along the grassy path, then turn left and stop near the white building.",
+        "intricate": "Start by walking straight across the grassy area towards the paved path. As you approach the path, continue forward, keeping the long beige building on your right and the smaller white building on your left. Once you reach the paved walkway, turn left to face the white building and stop near its entrance.",
+        "landmark_grounded": "Walk straight towards the paved path between the grassy areas. Upon reaching the path, turn left towards the small white building and stop near its door."
+      },
+      "image_size": [
+        512,
+        384
+      ],
+      "pick_index": 168,
+      "pool_size": 844
+    },
+    {
+      "source": "sacson",
+      "filename": "source_sacson.jpg",
+      "split": "val_seen",
+      "tar_dir": "val_seen/Dec-12-2022-bww8_00000000_0_14_0_0",
+      "episode_id": "Dec-12-2022-bww8_00000000_0_14_0_0",
+      "num_frames": 22,
+      "step_scale_m": 0.248,
+      "instructions": {
+        "concise": "Walk straight down the hallway and stop near the bright exit at the end.",
+        "intricate": "Proceed straight along the carpeted hallway, passing glass-walled offices on the left and large windows on the right. Continue forward towards the bright light at the far end of the corridor, maintaining a steady path until you reach the destination near the exit.",
+        "landmark_grounded": "Walk straight down the hallway, passing the glass-walled office on the left. Continue forward until you reach the bright exit at the end of the corridor, then stop."
+      },
+      "image_size": [
+        160,
+        120
+      ],
+      "pick_index": 159,
+      "pool_size": 799
+    },
+    {
+      "source": "stanford",
+      "filename": "source_stanford.jpg",
+      "split": "val_seen",
+      "tar_dir": "val_seen/no23vc_11_0_1_0_0",
+      "episode_id": "no23vc_11_0_1_0_0",
+      "num_frames": 12,
+      "step_scale_m": 0.147,
+      "instructions": {
+        "concise": "Walk straight, turn left, and stop near the glass wall.",
+        "intricate": "Start by walking straight through a spacious, modern atrium with a high ceiling and skylights. As you move forward, you'll pass a wooden counter on your left. Continue straight until you reach a point where the path curves slightly left, then turn left to face a large glass wall with metal frames. Stop near this glass wall.",
+        "landmark_grounded": "Walk straight past the wooden counter in the atrium. Turn left at the curve and stop near the large glass wall with metal frames."
+      },
+      "image_size": [
+        160,
+        120
+      ],
+      "pick_index": 159,
+      "pool_size": 797
+    }
+  ]
+}
